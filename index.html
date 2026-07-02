@@ -351,7 +351,7 @@
     color: var(--text-dim);
   }
   .hint {
-    position: fixed; left: 28px; bottom: 22px;
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 22px;
     font-family: "JetBrains Mono", monospace;
     font-size: 11px; letter-spacing: 0.18em;
     color: var(--text-dim);
@@ -362,7 +362,7 @@
 
   /* === EDIT MODE === */
   .edit-toggle {
-    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    position: fixed; left: 28px; bottom: 22px;
     font-family: "JetBrains Mono", monospace;
     font-size: 11px; font-weight: 500;
     letter-spacing: 0.18em; text-transform: uppercase;
@@ -505,7 +505,7 @@
   }
   .org-chart { display:flex; flex-direction:column; align-items:center; width:100%; }
   .org-top { display:flex; justify-content:center; }
-  .org-trunk { width:1px; height:24px; background:var(--line); }
+  .org-trunk { width:1px; height:24px; background: rgba(237,234,227,0.34); }
   .org-mid {
     position:relative; display:flex; justify-content:center;
     gap: 24px; padding-top:24px; width:100%;
@@ -517,19 +517,19 @@
   }
   /* stub vertical desde el bus hasta cada casilla */
   .org-branch::before {
-    content:''; position:absolute; top:-24px; left:50%; width:1px; height:24px; background:var(--line);
+    content:''; position:absolute; top:-24px; left:50%; width:1px; height:24px; background: rgba(237,234,227,0.34);
   }
   /* bus horizontal: cada rama extiende su segmento 12px dentro del gap para unirse con la vecina */
   .org-branch::after {
-    content:''; position:absolute; top:-24px; left:-12px; right:-12px; height:1px; background:var(--line);
+    content:''; position:absolute; top:-24px; left:-12px; right:-12px; height:1px; background: rgba(237,234,227,0.34);
   }
   .org-branch:first-child::after { left:50%; right:-12px; }
   .org-branch:last-child::after  { left:-12px; right:50%; }
-  .org-childline { width:1px; height:20px; background:var(--line); }
+  .org-childline { width:1px; height:20px; background: rgba(237,234,227,0.34); }
   .org-node {
     width:100%; max-width:230px;
-    border:1px solid var(--line); border-radius:10px;
-    background: var(--bg-2);
+    border:1px solid rgba(237,234,227,0.28); border-radius:10px;
+    background: #22232A;
     padding:11px 14px; text-align:center; cursor:pointer;
     transition: border-color 350ms, background 350ms, box-shadow 350ms, opacity 350ms, transform 350ms;
   }
@@ -543,7 +543,7 @@
     font-family:"Instrument Serif", Georgia, serif; font-weight:400;
     font-size:clamp(14px,1.3vw,20px); line-height:1.15; color:var(--text);
   }
-  .org-chart.has-sel .org-node:not(.sel) { opacity:0.30; }
+  .org-chart.has-sel .org-node:not(.sel) { opacity:0.42; }
   .org-node.sel {
     border-color:var(--accent);
     background: rgba(158,152,142,0.12);
