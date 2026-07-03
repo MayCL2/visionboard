@@ -503,9 +503,10 @@
   .org-head { margin-bottom: 2.4vh; }
   .org-title {
     font-family:"Instrument Serif", Georgia, serif; font-weight:400;
-    font-size:clamp(32px,4.2vw,58px); line-height:1.05; letter-spacing:-0.02em;
-    color:var(--text); margin-top:12px;
+    font-size:clamp(26px,3vw,42px); line-height:1.22; letter-spacing:-0.012em;
+    color:var(--text); margin-top:22px;
   }
+  .org-head .gap-eyebrow { font-size: clamp(13px,1.15vw,16px); letter-spacing:0.18em; }
   .org-chart { display:flex; flex-direction:column; align-items:center; width:100%; }
   .org-top { display:flex; justify-content:center; }
   .org-trunk { width:1px; height:24px; background: rgba(237,234,227,0.34); }
@@ -590,6 +591,7 @@
     content:'•'; position:absolute; left:2px; top:-0.02em;
     color:var(--accent); font-size:1.2em; line-height:1;
   }
+  .org-resp-list li strong { font-weight:600; color:var(--text); }
   .org-hint-panel {
     font-family:"Instrument Serif", Georgia, serif; font-style:italic;
     font-size:clamp(18px,1.9vw,26px); color:var(--text-mute);
@@ -705,13 +707,13 @@
             <div class="exp-body">
               <p>Producir y presentar información a Jose para que pueda tomar decisiones más rápidas, con menos riesgo y con la confianza de que <em>los números hacen sentido con el negocio</em>. Esto es:</p>
               <ul class="exp-bullets">
-                <li>RPG: Ganancias y variación de ganancia bruta de proyectos de construcción.</li>
-                <li>P&amp;L: Rentabilidad por línea de negocio y rentabilidad del negocio, real y proyectada.</li>
-                <li>CRS: Estado de situación patrimonial del negocio a la fecha de corte.</li>
-                <li>CF: Cuánto cash tenemos en bancos y cómo convertiremos en cash la ganancia.</li>
-                <li>Deuda: cuánto acceso a capital tenemos y su costo.</li>
-                <li>Inversiones: capital alocado en inversiones, retornos y cuándo recuperamos el cash.</li>
-                <li>Dividendos: utilidad generada vs. dividendos pagados vs. reservas. Cuánto cash podemos repartir sin comprometer la caja ni los compromisos bancarios.</li>
+                <li><strong>RPG:</strong> Ganancias y variación de ganancia bruta de proyectos de construcción.</li>
+                <li><strong>P&amp;L:</strong> Rentabilidad por línea de negocio y rentabilidad del negocio, real y proyectada.</li>
+                <li><strong>CRS:</strong> Estado de situación patrimonial del negocio a la fecha de corte.</li>
+                <li><strong>CF:</strong> Cuánto cash tenemos en bancos y cómo convertiremos en cash la ganancia.</li>
+                <li><strong>Deuda:</strong> cuánto acceso a capital tenemos y su costo.</li>
+                <li><strong>Inversiones:</strong> capital alocado en inversiones, retornos y cuándo recuperamos el cash.</li>
+                <li><strong>Dividendos:</strong> utilidad generada vs. dividendos pagados vs. reservas. Cuánto cash podemos repartir sin comprometer la caja ni los compromisos bancarios.</li>
               </ul>
             </div>
           </div>
@@ -835,7 +837,7 @@
         <div class="brecha-quad-num">1</div>
         <div class="brecha-quad-eyebrow">Estabilizar · Q3 2026</div>
         <div class="brecha-main">Transferencia real de responsabilidad.</div>
-        <div class="brecha-sub">La responsabilidad del team no puede ser cumplir tareas asignadas; debe haber una reorganización del personal por áreas clave y una verdadera transferencia de responsabilidades. Aplica para: Tesorería, Contabilidad y Administración.</div>
+        <div class="brecha-sub">La responsabilidad del equipo no puede limitarse al cumplimiento de tareas asignadas. Se requiere una reorganización del personal por áreas clave y una verdadera transferencia de responsabilidades, donde cada colaborador asuma la propiedad de sus procesos y resultados.</div>
       </div>
       <div class="brecha-quad">
         <div class="brecha-quad-num">2</div>
@@ -856,7 +858,7 @@
   <section class="slide org-slide" data-steps="7" data-cur-step="0">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
     <div class="org-head">
-      <div class="gap-eyebrow">Nueva reorganización del equipo de finanzas y asignación de responsabilidades</div>
+      <div class="gap-eyebrow">Asignación de responsabilidades</div>
       <div class="org-title">Organigrama</div>
     </div>
 
@@ -924,8 +926,8 @@
         <div class="org-resp-name">Mayra Alejandra Ortiz</div>
         <ul class="org-resp-list">
           <li class="org-resp-li"><strong>Responsabilidad:</strong> Cuidar la ganancia de los proyectos y la rentabilidad de la empresa.</li>
-          <li class="org-resp-li"><strong>A 12 meses:</strong> Dar grado institucional a la DAF.</li>
-          <li class="org-resp-li"><strong>A +12 meses:</strong> Manejar el modelo financiero de la empresa (cómo hacemos plata) y participar en las decisiones de Capital Allocation.</li>
+          <li class="org-resp-li">A 12 meses: Dar grado institucional a la DAF.</li>
+          <li class="org-resp-li">A +12 meses: Manejar el modelo financiero de la empresa (cómo hacemos plata) y participar en las decisiones de Capital Allocation.</li>
           <li class="org-resp-li">Lograr que las áreas productivas hagan el trabajo de forma rentable.</li>
         </ul>
       </div>
@@ -1039,14 +1041,14 @@
       <div class="brecha-quad">
         <div class="brecha-quad-eyebrow">contabilidad</div>
         <div class="brecha-divider"></div>
-        <div class="brecha-main">CRS</div>
-        <div class="brecha-sub">Neto de los activos y pasivos de la empresa, considerando lo registrado en la contabilidad, y la estimación financiera.</div>
+        <div class="brecha-main">Conciliaciones</div>
+        <div class="brecha-sub">Conciliación de bancos y de cuentas intercompany.</div>
       </div>
       <div class="brecha-quad">
         <div class="brecha-quad-eyebrow">FINANZAS</div>
         <div class="brecha-divider"></div>
-        <div class="brecha-main">Reproyecciones financieras</div>
-        <div class="brecha-sub">Recálculo de proyecciones de ganancias y cash. Tracking de facturación</div>
+        <div class="brecha-main">CRS</div>
+        <div class="brecha-sub">Neto de los activos y pasivos de la empresa, considerando lo registrado en la contabilidad, y la estimación financiera.</div>
       </div>
     </div>
   </section>
