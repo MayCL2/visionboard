@@ -592,6 +592,18 @@
     color:var(--accent); font-size:1.2em; line-height:1;
   }
   .org-resp-list li strong { font-weight:600; color:var(--text); }
+  .org-skip {
+    position: absolute; right: 6vw; bottom: 7vh;
+    font-family:"JetBrains Mono", monospace; font-weight:500;
+    font-size: clamp(11px,0.95vw,13px); letter-spacing:0.12em; text-transform:uppercase;
+    color: var(--text-mute); background: rgba(34,35,42,0.65);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border:1px solid rgba(237,234,227,0.28); border-radius:999px;
+    padding:10px 22px; cursor:pointer; z-index:40;
+    transition: color 200ms, border-color 200ms, background 200ms;
+  }
+  .org-skip:hover { color: var(--text); border-color: var(--accent); background: rgba(34,35,42,0.9); }
+  .org-skip-sub { color: var(--text-dim); text-transform:none; letter-spacing:0.02em; }
   .org-hint-panel {
     font-family:"Instrument Serif", Georgia, serif; font-style:italic;
     font-size:clamp(18px,1.9vw,26px); color:var(--text-mute);
@@ -1016,6 +1028,7 @@
       </div>
 
     </div>
+      <button class="org-skip" id="org-skip">Siguiente <span class="org-skip-sub">· saltar detalle de responsabilidades</span> →</button>
   </section>
 
   <!-- ============== SLIDE 7: REPORTES SEMANALES ============== -->
@@ -1300,6 +1313,14 @@
       applyConstStep(slide);
     });
   });
+
+  const orgSkip = document.getElementById('org-skip');
+  if (orgSkip){
+    orgSkip.addEventListener('click', e => {
+      e.stopPropagation();
+      if (i < slides.length - 1) show(i + 1, 'fwd');
+    });
+  }
 
   window.addEventListener('resize', () => {
     const active = slides[i];
