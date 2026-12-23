@@ -728,7 +728,7 @@
   .frentes-slide .frente-head { margin-bottom: 0.9vh; }
   .frentes-slide .frente-hecho { margin: 1.7vh 0 0.7vh; }
   .frentes-slide .frente-list li { margin-top: 0.6vh; }
-  .frentes-nota { margin-top: 2.5vh; }
+  .frentes-nota { margin-top: 1.8vh; padding-left: 18px; max-width: 620px; font-size: clamp(11px, 0.86vw, 13.5px); line-height: 1.42; }
   @media (min-height: 880px) {
     .frentes-slide { padding-top: 7vh; }
     .frentes-slide .brecha-head { margin-bottom: 4.5vh; }
@@ -742,7 +742,8 @@
   .cap-nota { font-family: "Manrope", sans-serif; font-weight: 400; font-size: 0.82em; letter-spacing: 0; text-transform: none; margin-left: 6px; }
   /* La brecha: los bullets salen uno por uno; al editar se ven todos */
   body:not(.edit-mode) .frentes-slide .frente-list li:not(.paso-visto),
-  body:not(.edit-mode) .frentes-slide .frente-hecho:not(.paso-visto) { visibility: hidden; }
+  body:not(.edit-mode) .frentes-slide .frente-hecho:not(.paso-visto),
+  body:not(.edit-mode) .frentes-slide .frentes-nota:not(.paso-visto) { visibility: hidden; }
   .frentes-slide .paso-visto { animation: paso-entra 0.45s ease both; }
   @keyframes paso-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 </style>
@@ -1060,11 +1061,11 @@
           <li class="brecha-sub">Maya se corrige con IA: se reporta, la IA programa y yo apruebo.</li>
           <li class="brecha-sub">Todo el equipo usa Bots y Coding: mejora Maya y entrena expertos.</li>
         </ul>
+        <div class="org-nota frentes-nota">
+          <div>Control Financiero: ahorro anual de <strong>$36,272</strong> por la construcción del módulo de Presupuesto y RPG en Maya.</div>
+          <div>Outsourcing de planilla: ahorro anual 2027 de <strong>$11,527</strong> al dejar el sistema y el servicio externo de planilla.</div>
+        </div>
       </div>
-    </div>
-    <div class="org-nota frentes-nota">
-      <div>Control Financiero: ahorro anual de <strong>$36,272</strong> por la construcción del módulo de Presupuesto y RPG en Maya.</div>
-      <div>Outsourcing de planilla: ahorro anual 2027 de <strong>$11,527</strong> al dejar el sistema y el servicio externo de planilla.</div>
     </div>
   </section>
 
@@ -1302,6 +1303,9 @@
       slide.querySelectorAll('.brecha-quad').forEach(q => {
         const h = q.querySelector('.frente-hecho');
         if (h) h.classList.toggle('paso-visto', !!q.querySelector('li.paso-visto'));
+        // La nota de ahorro sale con el último bullet de su punto
+        const nota = q.querySelector('.frentes-nota');
+        if (nota) nota.classList.toggle('paso-visto', !!q.querySelector('.frente-list li:last-child.paso-visto'));
       });
     }
     // Organigrama: resalta el nodo y muestra su panel de responsabilidades
