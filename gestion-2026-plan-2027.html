@@ -741,7 +741,8 @@
   .bre-sub { font-size: clamp(13px, 1.08vw, 18px); line-height: 1.5; color: var(--text-mute); margin-top: 2px; }
   body:not(.edit-mode) .bre-logro:not(.paso-visto), body:not(.edit-mode) .bre-rotulo:not(.paso-visto) { visibility: hidden; }
   body:not(.edit-mode) .bre-panel.con-trabajo .bre-det { display: none; }
-  .bre-slide .paso-visto { animation: paso-entra 0.45s ease both; }
+  body:not(.edit-mode) .metas-slide .brecha-quad:not(.paso-visto), body:not(.edit-mode) .metas-slide .metas-item:not(.paso-visto) { visibility: hidden; }
+  .metas-slide .paso-visto, .bre-slide .paso-visto { animation: paso-entra 0.45s ease both; }
   /* Dos externos en el organigrama inicial, uno al lado del otro */
   .org-top .org-ext.org-ext-2 { right: calc((100% - 96px) / 5 + 24px); }
   /* Organigrama 2027: los expertos de IA van en casilla punteada */
@@ -1027,7 +1028,7 @@
   </section>
 
   <!-- ============== SLIDE: METAS 2027 (por pilar de la Constitución) ============== -->
-  <section class="slide brecha-slide metas-slide">
+  <section class="slide brecha-slide metas-slide" data-steps="11">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
     <div class="brecha-head">
       <div class="brecha-title">Metas 2027</div>
@@ -1280,6 +1281,10 @@
         if (rotulo) rotulo.classList.toggle('paso-visto', actual && resto > 0);
         resto -= logros.length + 1;
       });
+    }
+    // Metas 2027: cada clic saca un bloque y luego sus metas, una por una
+    if (slide.classList.contains('metas-slide')){
+      slide.querySelectorAll('.brecha-quad, .metas-item').forEach((el, n) => el.classList.toggle('paso-visto', n < step));
     }
     // Organigrama: resalta el nodo y muestra su panel de responsabilidades
     slide.querySelectorAll('.org-node').forEach(n => {
