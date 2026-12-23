@@ -702,6 +702,13 @@
   .frente-list li::before { content: "•"; position: absolute; left: 2px; color: var(--accent); }
   .ruta-list li { color: inherit; margin-top: 10px; }
   .ruta-list li:first-child { margin-top: 0; }
+  .org-ast { color: var(--accent); margin-left: 3px; }
+  .org-ext { width:100%; max-width:230px; border:1px dashed rgba(237,234,227,0.34); border-radius:10px; padding:11px 14px; text-align:center; transition: opacity 350ms; }
+  .org-ext-line { background:none; border-left:1px dashed rgba(237,234,227,0.34); }
+  .org-chart.has-sel .org-ext { opacity:0.42; }
+  .org-nota { margin-top: 7vh; font-size: clamp(13px, 1.05vw, 16px); line-height:1.5; color: var(--text-dim, #a8a39a); }
+  .org-nota div + div { margin-top: 8px; }
+  .org-nota strong { color: var(--text); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -954,7 +961,7 @@
         <div class="org-branch">
           <div class="org-node" data-step="6">
             <div class="org-role">Control Financiero</div>
-            <div class="org-name">Posición cerrada</div>
+            <div class="org-name">Posición cerrada<span class="org-ast">*</span></div>
           </div>
         </div>
 
@@ -962,6 +969,11 @@
           <div class="org-node" data-step="7">
             <div class="org-role">Administrador</div>
             <div class="org-name">Liliana Castillo</div>
+          </div>
+          <div class="org-childline org-ext-line"></div>
+          <div class="org-ext">
+            <div class="org-role">Externo</div>
+            <div class="org-name">Outsourcing de planilla<span class="org-ast">**</span></div>
           </div>
         </div>
       </div>
@@ -1065,6 +1077,10 @@
 
     </div>
       <button class="org-skip" id="org-skip">Siguiente <span class="org-skip-sub">· saltar detalle de responsabilidades</span> →</button>
+    <div class="org-nota">
+      <div>* Control Financiero: ahorro anual de <strong>$36,272</strong> por la construcción del módulo de Presupuesto y RPG en Maya.</div>
+      <div>** Outsourcing de planilla: ahorro anual 2027 de <strong>$11,527</strong> al dejar el sistema y el servicio externo de planilla.</div>
+    </div>
   </section>
 
   <!-- ============== SLIDE: LA BRECHA — CUATRO FRENTES ============== -->
