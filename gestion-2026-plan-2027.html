@@ -740,6 +740,11 @@
     .frentes-nota { margin-top: 4vh; }
   }
   .cap-nota { font-family: "Manrope", sans-serif; font-weight: 400; font-size: 0.82em; letter-spacing: 0; text-transform: none; margin-left: 6px; }
+  /* La brecha: los bullets salen uno por uno; al editar se ven todos */
+  body:not(.edit-mode) .frentes-slide .frente-list li:not(.paso-visto),
+  body:not(.edit-mode) .frentes-slide .frente-hecho:not(.paso-visto) { visibility: hidden; }
+  .frentes-slide .paso-visto { animation: paso-entra 0.45s ease both; }
+  @keyframes paso-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -1016,7 +1021,7 @@
   </section>
 
   <!-- ============== SLIDE: LA BRECHA — CUATRO FRENTES ============== -->
-  <section class="slide brecha-slide frentes-slide">
+  <section class="slide brecha-slide frentes-slide" data-steps="8">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
     <div class="brecha-head">
       <div class="brecha-title">La brecha que debemos cerrar.</div>
@@ -1286,6 +1291,16 @@
         const isActive = it === activeItem;
         p.classList.toggle('visible', isActive);
         p.classList.toggle('show-exp', isActive && step % 2 === 0);
+      });
+    }
+    // La brecha: cada clic saca un bullet; «Metas logradas» sale con el primero de su punto
+    if (slide.classList.contains('frentes-slide')){
+      slide.querySelectorAll('.frente-list li').forEach((li, k) => {
+        li.classList.toggle('paso-visto', k < step);
+      });
+      slide.querySelectorAll('.brecha-quad').forEach(q => {
+        const h = q.querySelector('.frente-hecho');
+        if (h) h.classList.toggle('paso-visto', !!q.querySelector('li.paso-visto'));
       });
     }
     // Organigrama: resalta el nodo y muestra su panel de responsabilidades
