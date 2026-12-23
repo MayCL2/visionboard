@@ -762,7 +762,8 @@
   .o27-nota { font-size: clamp(11.5px, 0.94vw, 15px); line-height: 1.6; color: var(--text-mute); }
   .o27-total { font-weight: 700; font-size: clamp(13.5px, 1.12vw, 18px); line-height: 1.4; color: #fff; margin-bottom: 0.7vh; }
   .o27-nota strong { color: var(--text); font-weight: 600; }
-  .o27-ley { display: flex; gap: 24px; font-size: clamp(11.5px, 0.94vw, 15px); color: var(--text-mute); white-space: nowrap; }
+  .o27-hc { font-weight: 700; font-size: clamp(13.5px, 1.12vw, 18px); line-height: 1.4; color: #fff; text-align: right; margin-bottom: 1.4vh; white-space: nowrap; }
+  .o27-ley { justify-content: flex-end; display: flex; gap: 24px; font-size: clamp(11.5px, 0.94vw, 15px); color: var(--text-mute); white-space: nowrap; }
   .o27-ley span { display: flex; align-items: center; gap: 9px; }
   .o27-ley i { width: 30px; height: 14px; border-radius: 5px; border: 1px solid rgba(237,234,227,0.4); }
   .o27-ley i.ia { border: 1.5px dashed rgba(190,180,160,0.7); background: none; }
@@ -1114,7 +1115,10 @@
         <div class="o27-nota">Outsourcing de planilla: ahorro anual 2027 de <strong>$11,527</strong> al dejar el sistema y el servicio externo de planilla.</div>
         <div class="o27-nota">Outsourcing de impuestos: ahorro anual 2027 de <strong>$7,383</strong> al hacer internamente el cierre anual y la declaración de renta.</div>
       </div>
+      <div class="o27-der">
+        <div class="o27-hc">Headcount 2027: 7 personas + 6 Expertos Ai</div>
       <div class="o27-ley"><span><i></i>Persona</span><span><i class="ia"></i>Experto Ai</span></div>
+      </div>
     </div>
   </section>
 
@@ -1407,7 +1411,7 @@
     '.mandatos-eyebrow', '.mandato-name', '.mandato-body',
     '.org-title', '.org-role', '.org-name', '.org-ext-role', '.org-ext-name', '.org-resp-role', '.org-resp-name', '.org-resp-li',
     '.bre-cab', '.bre-tit', '.bre-det', '.bre-log', '.bre-sub',
-    '.o27-cab', '.o27-exp', '.o27-nota', '.o27-total'
+    '.o27-cab', '.o27-exp', '.o27-nota', '.o27-total', '.o27-hc'
   ].join(', ');
   const KEY_CLASSES = [
     'eyebrow-lg','tagline-italic','reveal-title','prop-label','prop-main','exp-body',
@@ -1418,7 +1422,7 @@
     'mandatos-eyebrow','mandato-name','mandato-body',
     'org-title','org-role','org-name','org-ext-role','org-ext-name','org-resp-role','org-resp-name','org-resp-li',
     'bre-cab','bre-tit','bre-det','bre-log','bre-sub',
-    'o27-cab','o27-exp','o27-nota','o27-total'
+    'o27-cab','o27-exp','o27-nota','o27-total','o27-hc'
   ];
   function keyClassOf(el){
     for (const c of KEY_CLASSES){ if (el.classList.contains(c)) return c; }
