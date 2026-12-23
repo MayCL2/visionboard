@@ -685,19 +685,9 @@
   .metas-slide .brecha-divider { margin-bottom: 30px; }
   .metas-item + .metas-item { margin-top: 38px; }
   /* Cuatro frentes: texto + lo que ya se hizo, en una sola pantalla */
-  .frentes-slide { padding: 7vh 9vw 6vh 10vw; }
-  .frentes-slide .brecha-head { margin-bottom: 5.5vh; }
-  .frentes-slide .brecha-intro { font-size: clamp(22px, 2.2vw, 34px); margin-top: 14px; max-width: 880px; }
-  .frentes-slide .brecha-grid { grid-template-rows: auto auto; gap: 7vh 96px; }
-  .frentes-slide .brecha-grid::before { display: none; }
-  .frentes-slide .brecha-quad:nth-child(n+3)::before {
-    content: ''; position: absolute; left: -8px; right: -8px; top: -3.5vh;
-    height: 1px; background: rgba(158,152,142,0.34);
-  }
   .frente-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 1.6vh; }
   .frente-head .brecha-quad-num { margin: 0; font-size: clamp(26px, 2.6vw, 42px); }
   .frente-head .brecha-main { margin: 0; font-size: clamp(19px, 1.75vw, 27px); }
-  .frentes-slide .brecha-sub { font-size: clamp(12px, 0.98vw, 15px); line-height: 1.5; max-width: 620px; }
   .frente-hecho { margin: 2.6vh 0 1.2vh; font-size: clamp(10px, 0.8vw, 12px); }
   .frente-list { list-style: none; margin: 0; padding: 0; }
   .frente-list li { position: relative; padding-left: 18px; color: var(--text); margin-top: 0.9vh; }
@@ -712,39 +702,7 @@
   .org-nota strong { color: var(--text); font-weight: 600; }
   /* cover-titulo-css */ .cover .tagline-italic { font-size: clamp(40px, 5vw, 76px); color: var(--text); margin-top: 0; }
   .cover-lema { margin-top: 36px; font-size: clamp(16px, 1.5vw, 22px); font-weight: 300; color: var(--text-mute); }
-  /* La brecha con nota final: ceñida para que todo quepa en una pantalla */
-  .frentes-slide { padding-top: 6vh; padding-bottom: 5vh; }
-  .frentes-slide .brecha-head { margin-bottom: 3.5vh; }
-  .frentes-slide .brecha-grid { gap: 5vh 96px; }
-  .frentes-slide .brecha-quad:nth-child(n+3)::before { top: -2.5vh; }
-  .frentes-nota { margin-top: 3.5vh; font-size: clamp(12px, 0.95vw, 15px); }
-  .frentes-nota div + div { margin-top: 4px; }
-  .frentes-slide { padding-top: 5vh; }
-  .frentes-slide .brecha-head { margin-bottom: 2.5vh; }
-  .frentes-slide .brecha-grid { gap: 4vh 80px; }
-  .frentes-slide .brecha-quad { padding-top: 6px; padding-bottom: 6px; }
-  .frentes-slide .brecha-quad:nth-child(n+3)::before { top: -2vh; }
-  .frentes-slide .brecha-sub { line-height: 1.42; }
-  .frentes-slide .frente-head { margin-bottom: 0.9vh; }
-  .frentes-slide .frente-hecho { margin: 1.7vh 0 0.7vh; }
-  .frentes-slide .frente-list li { margin-top: 0.6vh; }
-  .frentes-nota { margin-top: 1.8vh; padding-left: 18px; max-width: 620px; font-size: clamp(11px, 0.86vw, 13.5px); line-height: 1.42; }
-  @media (min-height: 880px) {
-    .frentes-slide { padding-top: 7vh; }
-    .frentes-slide .brecha-head { margin-bottom: 4.5vh; }
-    .frentes-slide .brecha-grid { gap: 6vh 80px; }
-    .frentes-slide .brecha-quad:nth-child(n+3)::before { top: -3vh; }
-    .frentes-slide .frente-head { margin-bottom: 1.4vh; }
-    .frentes-slide .frente-hecho { margin: 2.2vh 0 1vh; }
-    .frentes-slide .frente-list li { margin-top: 0.9vh; }
-    .frentes-nota { margin-top: 4vh; }
-  }
   .cap-nota { font-family: "Manrope", sans-serif; font-weight: 400; font-size: 0.82em; letter-spacing: 0; text-transform: none; margin-left: 6px; }
-  /* La brecha: los bullets salen uno por uno; al editar se ven todos */
-  body:not(.edit-mode) .frentes-slide .frente-list li:not(.paso-visto),
-  body:not(.edit-mode) .frentes-slide .frente-hecho:not(.paso-visto),
-  body:not(.edit-mode) .frentes-slide .frentes-nota:not(.paso-visto) { visibility: hidden; }
-  .frentes-slide .paso-visto { animation: paso-entra 0.45s ease both; }
   @keyframes paso-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   /* Metas 2027: tres tarjetas, una por pilar */
   .metas-slide { padding-left: 8.4vw; padding-right: 8.4vw; }
@@ -761,6 +719,25 @@
   .org-slide .org-node { cursor: default; }
   .org-slide .org-node:hover { border-color: rgba(158,152,142,0.34); }
   .org-slide .org-head { margin-bottom: 9vh; }
+  /* La brecha: un punto a la vez; cada clic saca un logro */
+  .bre-slide { padding: 0 8.4vw; }
+  .bre-cab { position: absolute; left: 8.4vw; top: 7.6vh; font-family: "JetBrains Mono", monospace; font-size: clamp(13px, 1.05vw, 17px); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+  .bre-cuerpo { position: absolute; left: 8.4vw; right: 8.4vw; top: 18vh; height: 67vh; display: grid; grid-template-columns: 35fr 63fr; gap: 1.8vw; }
+  .bre-nav { display: flex; flex-direction: column; gap: 1.4vh; }
+  .bre-punto { display: grid; grid-template-columns: 2.5vw 1fr; padding: 2.4vh 1.6vw; border-radius: 16px; opacity: 0.38; cursor: pointer; transition: opacity 350ms, background 350ms; }
+  .bre-punto.sel { opacity: 1; background: #1b1b1f; }
+  .bre-num, .bre-tit { font-family: "Instrument Serif", serif; font-size: clamp(22px, 1.9vw, 34px); line-height: 1.18; }
+  .bre-num { color: var(--accent); }
+  .bre-tarjeta { position: relative; background: #1b1b1f; border-radius: 18px; }
+  .bre-panel { position: absolute; inset: 0; padding: 4.6vh 3.3vw; opacity: 0; visibility: hidden; transition: opacity 350ms; }
+  .bre-panel.sel { opacity: 1; visibility: visible; }
+  .bre-det { font-size: clamp(14px, 1.15vw, 19px); line-height: 1.6; color: var(--text-mute); margin-bottom: 3.2vh; }
+  .bre-rotulo { font-family: "JetBrains Mono", monospace; font-size: clamp(10px, 0.8vw, 13px); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+  .bre-logro { margin-top: 2.1vh; }
+  .bre-log { font-weight: 500; font-size: clamp(17px, 1.4vw, 24px); line-height: 1.35; }
+  .bre-sub { font-size: clamp(13px, 1.08vw, 18px); line-height: 1.5; color: var(--text-mute); margin-top: 2px; }
+  body:not(.edit-mode) .bre-logro:not(.paso-visto), body:not(.edit-mode) .bre-rotulo:not(.paso-visto) { visibility: hidden; }
+  .bre-slide .paso-visto { animation: paso-entra 0.45s ease both; }
 </style>
 </head>
 <body>
@@ -937,45 +914,68 @@
   </section>
 
   <!-- ============== SLIDE: LA BRECHA — CUATRO FRENTES ============== -->
-  <section class="slide brecha-slide frentes-slide" data-steps="9">
+  <section class="slide bre-slide" data-steps="12">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
-    <div class="brecha-head">
-      <div class="brecha-title">La brecha que debemos cerrar.</div>
-    </div>
-    <div class="brecha-grid">
-      <div class="brecha-quad">
-        <div class="frente-head"><div class="brecha-quad-num">1</div><div class="brecha-main">Elevar la formalidad de nuestras capacidades.</div></div>
-        <div class="brecha-sub">El grado institucional requiere procesos, sistemas, controles y equipos entrenados que generen resultados predecibles.</div>
-        <div class="brecha-quad-eyebrow frente-hecho">Metas logradas</div>
-        <ul class="frente-list">
-          <li class="brecha-sub">Procesos iterados, claramente definidos y automatizados en App (contrataciones, pagos, priorización de pagos, facturación, presupuestos, control de ganancias, etc.).</li>
-          <li class="brecha-sub">Sistema (App) desarrollado y customizado para las necesidades administrativas de cada área de la empresa (Construcción, PM, Estudio de Diseño, Tecnología, Contabilidad, Tesorería, Administración y Finanzas).</li>
-          <li class="brecha-sub">Establecimiento y precisión de controles en procesos clave: presupuesto, aprobación de contrataciones y aprobación de pagos.</li>
-          <li class="brecha-sub">Reportes de cada área de Finanzas estandarizados, automatizados y actualizados en tiempo real.</li>
-        </ul>
+    <div class="bre-cab">La brecha que debemos cerrar.</div>
+    <div class="bre-cuerpo">
+      <div class="bre-nav">
+        <div class="bre-punto"><span class="bre-num">1</span><div class="bre-tit">Elevar la formalidad de nuestras capacidades.</div></div>
+        <div class="bre-punto"><span class="bre-num">2</span><div class="bre-tit">Elevar la independencia y el empoderamiento del equipo.</div></div>
+        <div class="bre-punto"><span class="bre-num">3</span><div class="bre-tit">Elevar nuestra reputación y track record.</div></div>
+        <div class="bre-punto"><span class="bre-num">4</span><div class="bre-tit">Implementar I.A. en toda la empresa.</div></div>
       </div>
-      <div class="brecha-quad">
-        <div class="frente-head"><div class="brecha-quad-num">2</div><div class="brecha-main">Elevar la independencia y el empoderamiento del equipo.</div></div>
-        <div class="brecha-sub">Para poder llevar la empresa a la escala necesaria, y luego lanzarla a los mercados de capitales, yo debo salir de los procesos operativos de la empresa.</div>
-        <div class="brecha-quad-eyebrow frente-hecho">Metas logradas</div>
-        <ul class="frente-list">
-          <li class="brecha-sub">Cada área con sus procesos definidos y personal asignado.</li>
-          <li class="brecha-sub">Cada persona con sus responsabilidades definidas.</li>
-        </ul>
-      </div>
-      <div class="brecha-quad">
-        <div class="frente-head"><div class="brecha-quad-num">3</div><div class="brecha-main">Elevar nuestra reputación y track record.</div></div>
-        <div class="brecha-sub">Para contar con la reputación y “track record” necesario, debemos completar con éxito al menos los proyectos claves actuales: Cala, Lumina, Riviera Park, Villas del Bosque y Courtside.</div>
-      </div>
-      <div class="brecha-quad">
-        <div class="frente-head"><div class="brecha-quad-num">4</div><div class="brecha-main">Implementar I.A. en toda la empresa.</div></div>
-        <div class="brecha-sub">Un reto de esta magnitud requerirá un grado de eficiencia, apoyo en toma de decisiones y productividad que sólo lograremos en forma acelerada utilizando inteligencia artificial en cada área.</div>
-        <div class="brecha-quad-eyebrow frente-hecho">Metas logradas</div>
-        <ul class="frente-list">
-          <li class="brecha-sub">Expertos de IA contables, conectados a Maya y QuickBooks.</li>
-          <li class="brecha-sub">Maya se corrige con IA: se reporta, la IA programa y yo apruebo.</li>
-          <li class="brecha-sub">Todo el equipo usa Bots y Coding: mejora Maya y entrena expertos.</li>
-        </ul>
+      <div class="bre-tarjeta">
+        <div class="bre-panel">
+          <div class="bre-det">El grado institucional requiere procesos, sistemas, controles y equipos entrenados que generen resultados predecibles.</div>
+          <div class="bre-rotulo">Metas logradas</div>
+          <div class="bre-logro">
+            <div class="bre-log">Procesos automatizados en App</div>
+            <div class="bre-sub">Contrataciones, pagos, priorización de pagos, facturación, presupuestos y control de ganancias.</div>
+          </div>
+          <div class="bre-logro">
+            <div class="bre-log">Sistema a la medida de cada área</div>
+            <div class="bre-sub">Construcción, PM, Estudio de Diseño, Tecnología, Contabilidad, Tesorería, Administración y Finanzas.</div>
+          </div>
+          <div class="bre-logro">
+            <div class="bre-log">Controles en procesos clave</div>
+            <div class="bre-sub">Presupuesto, aprobación de contrataciones y aprobación de pagos.</div>
+          </div>
+          <div class="bre-logro">
+            <div class="bre-log">Reportes en tiempo real</div>
+            <div class="bre-sub">De cada área de Finanzas, estandarizados y automatizados.</div>
+          </div>
+        </div>
+        <div class="bre-panel">
+          <div class="bre-det">Para poder llevar la empresa a la escala necesaria, y luego lanzarla a los mercados de capitales, yo debo salir de los procesos operativos de la empresa.</div>
+          <div class="bre-rotulo">Metas logradas</div>
+          <div class="bre-logro">
+            <div class="bre-log">Áreas definidas</div>
+            <div class="bre-sub">Cada una con sus procesos y personal asignado.</div>
+          </div>
+          <div class="bre-logro">
+            <div class="bre-log">Personas con rol claro</div>
+            <div class="bre-sub">Cada una con sus responsabilidades definidas.</div>
+          </div>
+        </div>
+        <div class="bre-panel">
+          <div class="bre-det">Para contar con la reputación y “track record” necesario, debemos completar con éxito al menos los proyectos claves actuales: Cala, Lumina, Riviera Park, Villas del Bosque y Courtside.</div>
+        </div>
+        <div class="bre-panel">
+          <div class="bre-det">Un reto de esta magnitud requerirá un grado de eficiencia, apoyo en toma de decisiones y productividad que sólo lograremos en forma acelerada utilizando inteligencia artificial en cada área.</div>
+          <div class="bre-rotulo">Metas logradas</div>
+          <div class="bre-logro">
+            <div class="bre-log">Expertos de IA contables</div>
+            <div class="bre-sub">Conectados a Maya y QuickBooks.</div>
+          </div>
+          <div class="bre-logro">
+            <div class="bre-log">Maya se corrige con IA</div>
+            <div class="bre-sub">Se reporta, la IA programa y yo apruebo.</div>
+          </div>
+          <div class="bre-logro">
+            <div class="bre-log">Bots y Coding</div>
+            <div class="bre-sub">Todo el equipo mejora Maya y entrena expertos.</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1026,54 +1026,6 @@
         <div class="metas-item">
           <div class="brecha-main">EEFF mensuales internos</div>
           <div class="brecha-sub">Emitidos por el equipo de Contabilidad.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============== SLIDE 8: CLOSING ============== -->
-  <section class="slide">
-    <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
-    <div class="closing-stage">
-      <div class="eyebrow-lg" style="margin-bottom:48px;">Las primeras metas</div>
-      <div class="closing-headline">Transferencia y redistribución de responsabilidades.<span style="display:block; margin-top:0.35em;">Lograr el ritmo on-time de procesos y entregables.</span></div>
-      <div class="closing-tag"><u>en 3 meses</u></div>
-    </div>
-  </section>
-
-  <!-- ============== SLIDE FINAL: VALORES + MANDATOS (recordatorio) ============== -->
-  <section class="slide valores-slide" data-cur-step="1">
-    <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
-    <div class="valores-head">
-      <div class="gap-eyebrow" style="margin-bottom:14px;">Recordatorio:</div>
-      <div class="valores-title">Nuestros Valores<span class="valores-title-extra">, y dos mandatos</span></div>
-    </div>
-    <div class="valores-stage">
-      <div class="valores-content">
-        <div class="valores-list-eyebrow">Nuestros Valores</div>
-        <div class="valor-item">
-          <div class="valor-name">Be Lean</div>
-          <div class="valor-body">Gasta solo en lo que crea valor directo. Todo lo demás es grasa: hay que arreglarlo o eliminarlo. Si no puedes atar un costo al valor que genera, ponlo en la mesa de corte.</div>
-        </div>
-        <div class="valor-item">
-          <div class="valor-name">Be Iterative</div>
-          <div class="valor-body">Equivócate rápido, equivócate seguido, equivócate hacia adelante. Si no cometes errores, no estás empujando los límites. Reconoce y comparte tus errores rápido para que toda la empresa aprenda.</div>
-        </div>
-        <div class="valor-item">
-          <div class="valor-name">Be Transparent</div>
-          <div class="valor-body">Sé honesto contigo y con los demás sobre los costos reales, las ganancias, los retos y los riesgos. Sé intelectualmente riguroso, no emocionalmente protector. Nombra tus sesgos abiertamente y trabaja en reducirlos.</div>
-        </div>
-      </div>
-      <div class="valores-vert-divider"></div>
-      <div class="mandatos-content">
-        <div class="mandatos-eyebrow">Dos Mandatos</div>
-        <div class="mandato-item">
-          <div class="mandato-name">Actúa con independencia<span class="mandato-en">(agency)</span></div>
-          <div class="mandato-body">Actúa con empoderamiento e independencia de acción y decisión. No esperes que tus jefes te definan cómo hacer las cosas. Ten la valentía de crear, experimentar y pedir perdón por hacer de más.</div>
-        </div>
-        <div class="mandato-item">
-          <div class="mandato-name">Súmate a la I.A.</div>
-          <div class="mandato-body">Ningún colaborador de la empresa debe operar sin inteligencia artificial. Es el equivalente de no saber usar WhatsApp o Chrome. Si no intentas mejorar todo lo que haces con I.A., no vas a sobrevivir.</div>
         </div>
       </div>
     </div>
@@ -1216,17 +1168,19 @@
         p.classList.toggle('show-exp', isActive && step % 2 === 0);
       });
     }
-    // La brecha: cada clic saca un bullet; «Metas logradas» sale con el primero de su punto
-    if (slide.classList.contains('frentes-slide')){
-      slide.querySelectorAll('.frente-list li').forEach((li, k) => {
-        li.classList.toggle('paso-visto', k < step);
-      });
-      slide.querySelectorAll('.brecha-quad').forEach(q => {
-        const h = q.querySelector('.frente-hecho');
-        if (h) h.classList.toggle('paso-visto', !!q.querySelector('li.paso-visto'));
-        // La nota de ahorro sale con el último bullet de su punto
-        const nota = q.querySelector('.frentes-nota');
-        if (nota) nota.classList.toggle('paso-visto', !!q.querySelector('.frente-list li:last-child.paso-visto'));
+    // La brecha: cada punto abre con su explicación y cada clic saca un logro
+    if (slide.classList.contains('bre-slide')){
+      const puntos = slide.querySelectorAll('.bre-punto');
+      let resto = step;
+      slide.querySelectorAll('.bre-panel').forEach((panel, k) => {
+        const logros = panel.querySelectorAll('.bre-logro');
+        const actual = resto >= 0 && resto <= logros.length;
+        panel.classList.toggle('sel', actual);
+        puntos[k].classList.toggle('sel', actual);
+        logros.forEach((l, n) => l.classList.toggle('paso-visto', actual && n < resto));
+        const rotulo = panel.querySelector('.bre-rotulo');
+        if (rotulo) rotulo.classList.toggle('paso-visto', actual && resto > 0);
+        resto -= logros.length + 1;
       });
     }
     // Organigrama: resalta el nodo y muestra su panel de responsabilidades
@@ -1327,6 +1281,17 @@
     });
   });
 
+  // Clic en un punto de La brecha: salta a ese punto (también al editar)
+  document.querySelectorAll('.bre-punto').forEach((punto, k) => {
+    punto.addEventListener('click', e => {
+      e.stopPropagation();
+      const slide = punto.closest('.slide');
+      const paneles = Array.from(slide.querySelectorAll('.bre-panel'));
+      slide.dataset.curStep = String(paneles.slice(0, k).reduce((t, p) => t + p.querySelectorAll('.bre-logro').length + 1, 0));
+      applyConstStep(slide);
+    });
+  });
+
   const orgSkip = document.getElementById('org-skip');
   if (orgSkip){
     orgSkip.addEventListener('click', e => {
@@ -1352,7 +1317,8 @@
     '.gap-eyebrow', '.gap-intro', '.gap-col-h', '.cap-name', '.cap-hoy', '.cap-meta',
     '.valores-title', '.valores-list-eyebrow', '.valor-name', '.valor-body',
     '.mandatos-eyebrow', '.mandato-name', '.mandato-body',
-    '.org-title', '.org-role', '.org-name', '.org-ext-role', '.org-ext-name', '.org-resp-role', '.org-resp-name', '.org-resp-li'
+    '.org-title', '.org-role', '.org-name', '.org-ext-role', '.org-ext-name', '.org-resp-role', '.org-resp-name', '.org-resp-li',
+    '.bre-cab', '.bre-tit', '.bre-det', '.bre-log', '.bre-sub'
   ].join(', ');
   const KEY_CLASSES = [
     'eyebrow-lg','tagline-italic','reveal-title','prop-label','prop-main','exp-body',
@@ -1361,7 +1327,8 @@
     'gap-eyebrow','gap-intro','gap-col-h','cap-name','cap-hoy','cap-meta',
     'valores-title','valores-list-eyebrow','valor-name','valor-body',
     'mandatos-eyebrow','mandato-name','mandato-body',
-    'org-title','org-role','org-name','org-ext-role','org-ext-name','org-resp-role','org-resp-name','org-resp-li'
+    'org-title','org-role','org-name','org-ext-role','org-ext-name','org-resp-role','org-resp-name','org-resp-li',
+    'bre-cab','bre-tit','bre-det','bre-log','bre-sub'
   ];
   function keyClassOf(el){
     for (const c of KEY_CLASSES){ if (el.classList.contains(c)) return c; }
@@ -1387,6 +1354,15 @@
       if (m && m[1] in DESDE && +m[2] >= DESDE[m[1]]) localStorage.removeItem(k);
     });
     localStorage.setItem(STORE_KEY + '__metas2027', '1');
+  }
+  // La brecha cambió de formato: quita las ediciones guardadas que quedarían corridas.
+  if (!localStorage.getItem(STORE_KEY + '__brecha2')) {
+    const DESDE = {'brecha-title': 1, 'brecha-intro': 1, 'brecha-quad-num': 3, 'brecha-quad-eyebrow': 3, 'brecha-main': 3, 'brecha-sub': 3, 'gap-eyebrow': 2};
+    Object.keys(localStorage).filter(k => k.startsWith(STORE_KEY)).forEach(k => {
+      const m = k.slice(STORE_KEY.length).match(/^(.+)-(\d+)$/);
+      if (m && m[1] in DESDE && +m[2] >= DESDE[m[1]]) localStorage.removeItem(k);
+    });
+    localStorage.setItem(STORE_KEY + '__brecha2', '1');
   }
   // La ruta: los párrafos pasaron a bullets; quita solo sus ediciones guardadas.
   if (!localStorage.getItem(STORE_KEY + '__ruta1')) {
