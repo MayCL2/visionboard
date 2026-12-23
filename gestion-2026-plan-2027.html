@@ -720,7 +720,17 @@
   .metas-sub + .metas-sub { margin-top: 0.9vh; }
   .metas-slide:not(.ent-slide) .metas-pilar { margin-bottom: 2.2vh; }
   .metas-slide:not(.ent-slide) .brecha-head { margin-bottom: 4vh; }
-  .ent-slide .metas-pilar { min-height: 0; }
+  .ent-slide .metas-pilar { min-height: 0; margin-bottom: 2.6vh; }
+  .ent-slide .brecha-head { margin-bottom: 3.6vh; }
+  .ent-slide .brecha-grid.cols-3 { flex: none; }
+  .ent-slide .brecha-grid.cols-3 .brecha-quad { min-height: 0; padding: 3.2vh 2.4vw; }
+  .ent-slide .metas-item + .metas-item { margin-top: 1.9vh; }
+  .bono { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: center; margin-top: 22px; background: #1b1b1f; border-radius: 18px; padding: 2.4vh 0; }
+  .ent-slide .bono .brecha-quad-eyebrow { margin: 0; padding-left: 2.4vw; }
+  .bono-item { display: flex; align-items: center; gap: 1.3vw; padding-left: 2.4vw; }
+  .bono-pct { font-family: "Instrument Serif", serif; font-size: clamp(32px, 2.9vw, 50px); line-height: 1; color: var(--text); }
+  .ent-slide .bono-item .brecha-sub { font-size: clamp(12px, 0.95vw, 16px); line-height: 1.45; margin: 2px 0 0; }
+  body:not(.edit-mode) .bono:not(.paso-visto), body:not(.edit-mode) .bono-item:not(.paso-visto) { visibility: hidden; }
   /* Organigrama: solo las casillas, sin detalle por rol */
   .org-slide .org-node { cursor: default; }
   .org-slide .org-node:hover { border-color: rgba(158,152,142,0.34); }
@@ -1138,7 +1148,7 @@
   </section>
 
   <!-- ============== SLIDE: ENTREGABLES 2027 ============== -->
-  <section class="slide brecha-slide metas-slide ent-slide" data-steps="14">
+  <section class="slide brecha-slide metas-slide ent-slide" data-steps="17">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
     <div class="brecha-head">
       <div class="brecha-title">Entregables 2027</div>
@@ -1190,6 +1200,11 @@
           <div class="brecha-main">Inversiones</div>
         </div>
       </div>
+    </div>
+    <div class="bono">
+      <div class="brecha-quad-eyebrow">Bono 2027</div>
+      <div class="bono-item"><span class="bono-pct">30%</span><div><div class="brecha-main">Calidad</div><div class="brecha-sub">Cumplimiento de la agenda 2027.</div></div></div>
+      <div class="bono-item"><span class="bono-pct">70%</span><div><div class="brecha-main">Resultado de la empresa</div><div class="brecha-sub">En función del resultado 2027.</div></div></div>
     </div>
   </section>
 
@@ -1279,7 +1294,7 @@
     }
     // Metas 2027: cada clic saca un bloque y luego sus metas, una por una
     if (slide.classList.contains('metas-slide')){
-      slide.querySelectorAll('.brecha-quad, .metas-item').forEach((el, n) => el.classList.toggle('paso-visto', n < step));
+      slide.querySelectorAll('.brecha-quad, .metas-item, .bono, .bono-item').forEach((el, n) => el.classList.toggle('paso-visto', n < step));
     }
     // Organigrama: resalta el nodo y muestra su panel de responsabilidades
     slide.querySelectorAll('.org-node').forEach(n => {
