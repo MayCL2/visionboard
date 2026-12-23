@@ -757,6 +757,10 @@
   .metas-slide .brecha-main { font-family: "Manrope", sans-serif; font-weight: 400; font-size: clamp(16px, 1.32vw, 22px); line-height: 1.4; letter-spacing: 0; margin: 0; }
   .metas-slide .metas-item .brecha-sub { font-size: clamp(13px, 1.05vw, 17px); line-height: 1.5; margin: 4px 0 0; }
   .metas-slide .metas-item + .metas-item { margin-top: 3.2vh; }
+  /* Organigrama: solo las casillas, sin detalle por rol */
+  .org-slide .org-node { cursor: default; }
+  .org-slide .org-node:hover { border-color: rgba(158,152,142,0.34); }
+  .org-slide .org-head { margin-bottom: 9vh; }
 </style>
 </head>
 <body>
@@ -863,7 +867,7 @@
   </section>
 
   <!-- ============== SLIDE 5: ORGANIGRAMA (INTERACTIVO) ============== -->
-  <section class="slide org-slide" data-steps="7" data-cur-step="0">
+  <section class="slide org-slide">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
     <div class="org-head">
       <div class="gap-eyebrow">Asignación de responsabilidades</div>
@@ -872,7 +876,7 @@
 
     <div class="org-chart">
       <div class="org-top">
-        <div class="org-node" data-step="8">
+        <div class="org-node">
           <div class="org-role">CFO</div>
           <div class="org-name">Mayra Alejandra Ortiz</div>
         </div>
@@ -885,150 +889,51 @@
       <div class="org-mid">
 
         <div class="org-branch">
-          <div class="org-node" data-step="1">
+          <div class="org-node">
             <div class="org-role">Tesorero</div>
             <div class="org-name">Mayra Esther Santos</div>
           </div>
           <div class="org-childline"></div>
-          <div class="org-node" data-step="2">
+          <div class="org-node">
             <div class="org-role">Asistente de Tesorería</div>
             <div class="org-name">Amarilys Pineda Ramos</div>
           </div>
         </div>
 
         <div class="org-branch">
-          <div class="org-node" data-step="3">
+          <div class="org-node">
             <div class="org-role">Contador</div>
             <div class="org-name">Michelle Cedeño</div>
           </div>
           <div class="org-childline"></div>
-          <div class="org-node" data-step="4">
+          <div class="org-node">
             <div class="org-role">Analista Contable</div>
             <div class="org-name">Betzaida Itzel Muñoz</div>
           </div>
         </div>
 
         <div class="org-branch">
-          <div class="org-node" data-step="5">
+          <div class="org-node">
             <div class="org-role">Analista Financiero</div>
             <div class="org-name">Darío Blanquicet</div>
           </div>
         </div>
 
         <div class="org-branch">
-          <div class="org-node" data-step="6">
+          <div class="org-node">
             <div class="org-role">Control Financiero</div>
             <div class="org-name">Posición cerrada</div>
           </div>
         </div>
 
         <div class="org-branch">
-          <div class="org-node" data-step="7">
+          <div class="org-node">
             <div class="org-role">Administrador</div>
             <div class="org-name">Liliana Castillo</div>
           </div>
         </div>
       </div>
     </div>
-
-    <div class="org-resp-stack">
-
-      <div class="org-resp" data-step="8">
-        <div class="org-resp-role">CFO</div>
-        <div class="org-resp-name">Mayra Alejandra Ortiz</div>
-        <ul class="org-resp-list">
-          <li class="org-resp-li"><strong>Responsabilidad:</strong> Cuidar la ganancia de los proyectos y la rentabilidad de la empresa.</li>
-          <li class="org-resp-li">A 12 meses: Dar grado institucional a la DAF.</li>
-          <li class="org-resp-li">A +12 meses: Manejar el modelo financiero de la empresa (cómo hacemos plata) y participar en las decisiones de Capital Allocation.</li>
-          <li class="org-resp-li">Lograr que las áreas productivas hagan el trabajo de forma rentable.</li>
-        </ul>
-      </div>
-
-      <div class="org-resp" data-step="1">
-        <div class="org-resp-role">Tesorero</div>
-        <div class="org-resp-name">Mayra Esther Santos</div>
-        <ul class="org-resp-list">
-          <li class="org-resp-li"><strong>Responsabilidad:</strong> Que no nos quedemos sin cash.</li>
-          <li class="org-resp-li">Emitir el reporte de Flujo de Caja (FC).</li>
-          <li class="org-resp-li">Cobrar y conciliar las CxC con los clientes.</li>
-          <li class="org-resp-li">Ejecutar la estrategia de cobros y pagos de deuda (LC).</li>
-          <li class="org-resp-li">Liderar la priorización semanal de los pagos.</li>
-          <li class="org-resp-li">Control de CxP a proveedores: no pagar antes de tiempo, pero no dañar las relaciones por atraso crítico en pagos.</li>
-        </ul>
-      </div>
-
-      <div class="org-resp" data-step="2">
-        <div class="org-resp-role">Asistente de Tesorería</div>
-        <div class="org-resp-name">Amarilys Pineda Ramos</div>
-        <ul class="org-resp-list">
-          <li class="org-resp-li"><strong>Responsabilidad:</strong> Que los pagos se aprueben a tiempo y que sólo se apruebe lo que cumple con los requisitos exigidos.</li>
-          <li class="org-resp-li">Revisar documentación y preaprobar pagos en MAYA.</li>
-          <li class="org-resp-li">Registrar los pagos aprobados en DAVE.</li>
-          <li class="org-resp-li">Emitir reportes de consumo de TDC y de saldo bancario.</li>
-          <li class="org-resp-li">Emisión, gestión y archivo de documentos para solicitudes bancarias (LC, cuentas, etc.).</li>
-          <li class="org-resp-li">Asistir al Tesorero en las tareas necesarias para el cumplimiento de las metas del área.</li>
-        </ul>
-      </div>
-
-      <div class="org-resp" data-step="3">
-        <div class="org-resp-role">Contador</div>
-        <div class="org-resp-name">Michelle Cedeño</div>
-        <ul class="org-resp-list">
-          <li class="org-resp-li"><strong>Responsabilidad:</strong> Emitir buenos estados financieros mensuales y presentarlos a tiempo.</li>
-          <li class="org-resp-li">Liderar el cierre contable mensual.</li>
-          <li class="org-resp-li">Captura, revisión y análisis de registros contables.</li>
-          <li class="org-resp-li">Conciliar cuentas relacionadas.</li>
-          <li class="org-resp-li">Conciliar bancos.</li>
-          <li class="org-resp-li">Supervisión de registros de EF y declaraciones de impuestos.</li>
-        </ul>
-      </div>
-
-      <div class="org-resp" data-step="4">
-        <div class="org-resp-role">Analista Contable</div>
-        <div class="org-resp-name">Betzaida Itzel Muñoz</div>
-        <ul class="org-resp-list">
-          <li class="org-resp-li"><strong>Responsabilidad:</strong> Que la contabilidad refleje en sus registros contables la realidad de lo que sucedió en el negocio.</li>
-          <li class="org-resp-li">Apoya todas las funciones contables junto al Contador (registro, conciliación y cierre).</li>
-          <li class="org-resp-li">Registra facturas de gastos fijos y costos de servicios en QuickBooks.</li>
-          <li class="org-resp-li">Concilia bancos, tarjetas de crédito e intercompany.</li>
-          <li class="org-resp-li">Registra caja menuda / RB de gastos fijos y PM.</li>
-          <li class="org-resp-li">Archiva los documentos contables.</li>
-        </ul>
-      </div>
-
-      <div class="org-resp" data-step="5">
-        <div class="org-resp-role">Analista Financiero</div>
-        <div class="org-resp-name">Darío Blanquicet</div>
-        <ul class="org-resp-list">
-          <li class="org-resp-li"><strong>Responsabilidad:</strong> Que el CFO reciba la información organizada, consolidada, clara y a tiempo.</li>
-          <li class="org-resp-li">Emitir P&amp;L de negocio con análisis de rentabilidad.</li>
-          <li class="org-resp-li">Actualizar proyecciones financieras del negocio.</li>
-          <li class="org-resp-li">Emitir análisis y reportes Ad Hoc.</li>
-        </ul>
-      </div>
-
-      <div class="org-resp" data-step="6">
-        <div class="org-resp-role">Control Financiero</div>
-        <div class="org-resp-name">Posición cerrada</div>
-        <ul class="org-resp-list">
-          <li class="org-resp-li"><strong>Responsabilidad:</strong> Presentar semanalmente las variaciones de las ganancias de los proyectos y el motivo de las variaciones.</li>
-          <li class="org-resp-li">Vigila/monitorea la ganancia de cada proyecto y las causas de su variación.</li>
-        </ul>
-      </div>
-
-      <div class="org-resp" data-step="7">
-        <div class="org-resp-role">Administrador</div>
-        <div class="org-resp-name">Liliana Castillo</div>
-        <ul class="org-resp-list">
-          <li class="org-resp-li"><strong>Responsabilidad:</strong> Cumplimiento de normativa laboral y garantizar el orden, limpieza y servicios internos de la oficina principal.</li>
-          <li class="org-resp-li">Cálculos de planilla de personal fijo y declaración de SIPE.</li>
-          <li class="org-resp-li">Soporte administrativo de ingreso y desincorporación de personal.</li>
-          <li class="org-resp-li">Responsable de cumplimiento.</li>
-        </ul>
-      </div>
-
-    </div>
-      <button class="org-skip" id="org-skip">Siguiente <span class="org-skip-sub">· saltar detalle de responsabilidades</span> →</button>
   </section>
 
   <!-- ============== SLIDE: LA BRECHA — CUATRO FRENTES ============== -->
