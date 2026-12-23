@@ -678,6 +678,10 @@
     font-size: clamp(13px, 1.1vw, 16px);
     line-height: 1.55; color: var(--text-mute); max-width: 480px;
   }
+  /* Metas 2027: pilar de la Constitución arriba, metas debajo */
+  .metas-slide .metas-pilar { min-height: 3.1em; margin-bottom: 20px; }
+  .metas-slide .brecha-divider { margin-bottom: 30px; }
+  .metas-item + .metas-item { margin-top: 38px; }
 </style>
 </head>
 <body>
@@ -1031,36 +1035,43 @@
       <button class="org-skip" id="org-skip">Siguiente <span class="org-skip-sub">· saltar detalle de responsabilidades</span> →</button>
   </section>
 
-  <!-- ============== SLIDE: METAS 2027 ============== -->
+  <!-- ============== SLIDE: METAS 2027 (por pilar de la Constitución) ============== -->
   <section class="slide brecha-slide metas-slide">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
     <div class="brecha-head">
-      <div class="brecha-title">2027</div>
-      <div class="brecha-intro">Metas</div>
+      <div class="brecha-title">Metas 2027</div>
+      <div class="brecha-intro">Nuestro aporte para alcanzar grado institucional.</div>
     </div>
-    <div class="brecha-grid">
+    <div class="brecha-grid cols-3">
       <div class="brecha-quad">
-        <div class="brecha-quad-eyebrow">01</div>
+        <div class="brecha-quad-eyebrow">En Obligaciones</div>
+        <div class="brecha-sub metas-pilar">Actuar siguiendo nuestros valores y auto-regulación.</div>
         <div class="brecha-divider"></div>
-        <div class="brecha-main">Estabilizar reportes</div>
-        <div class="brecha-sub">Envíos semanales.</div>
+        <div class="metas-item">
+          <div class="brecha-main">Depurar y limpiar la contabilidad</div>
+        </div>
       </div>
       <div class="brecha-quad">
-        <div class="brecha-quad-eyebrow">02</div>
+        <div class="brecha-quad-eyebrow">En Capacidades</div>
+        <div class="brecha-sub metas-pilar">Formalizar, tecnificar y escalar.</div>
         <div class="brecha-divider"></div>
-        <div class="brecha-main">Uso de expertos en contabilidad</div>
-        <div class="brecha-sub">Iterar arquitectura.</div>
+        <div class="metas-item">
+          <div class="brecha-main">Estabilizar reportes</div>
+          <div class="brecha-sub">Envíos semanales.</div>
+        </div>
+        <div class="metas-item">
+          <div class="brecha-main">Uso de expertos en contabilidad</div>
+          <div class="brecha-sub">Iterar arquitectura.</div>
+        </div>
       </div>
       <div class="brecha-quad">
-        <div class="brecha-quad-eyebrow">03</div>
+        <div class="brecha-quad-eyebrow">En Acceso a Capital</div>
+        <div class="brecha-sub metas-pilar">Reputación, solidez y regulación.</div>
         <div class="brecha-divider"></div>
-        <div class="brecha-main">EEFF firmados por contador</div>
-        <div class="brecha-sub">EEFF auditados.</div>
-      </div>
-      <div class="brecha-quad">
-        <div class="brecha-quad-eyebrow">04</div>
-        <div class="brecha-divider"></div>
-        <div class="brecha-main">Depurar y limpiar la contabilidad</div>
+        <div class="metas-item">
+          <div class="brecha-main">EEFF firmados por contador</div>
+          <div class="brecha-sub">EEFF auditados.</div>
+        </div>
       </div>
     </div>
   </section>
