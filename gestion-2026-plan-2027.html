@@ -720,8 +720,7 @@
   .metas-sub + .metas-sub { margin-top: 0.9vh; }
   .metas-slide:not(.ent-slide) .metas-pilar { margin-bottom: 2.2vh; }
   .metas-slide:not(.ent-slide) .brecha-head { margin-bottom: 4vh; }
-  .ent-slide .brecha-grid.cols-3 { grid-template-columns: 1fr 1fr; }
-  .ent-slide .brecha-quad-eyebrow { margin-bottom: 3.6vh; }
+  .ent-slide .metas-pilar { min-height: 0; }
   /* Organigrama: solo las casillas, sin detalle por rol */
   .org-slide .org-node { cursor: default; }
   .org-slide .org-node:hover { border-color: rgba(158,152,142,0.34); }
@@ -1139,41 +1138,56 @@
   </section>
 
   <!-- ============== SLIDE: ENTREGABLES 2027 ============== -->
-  <section class="slide brecha-slide metas-slide ent-slide" data-steps="8">
+  <section class="slide brecha-slide metas-slide ent-slide" data-steps="14">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
     <div class="brecha-head">
-      <div class="brecha-title">Plan 2027</div>
-      <div class="brecha-intro">Entregables 2027</div>
+      <div class="brecha-title">Entregables 2027</div>
+      <div class="brecha-intro">Agenda 2027</div>
     </div>
     <div class="brecha-grid cols-3">
       <div class="brecha-quad">
-        <div class="brecha-quad-eyebrow">Semanales</div>
+        <div class="brecha-quad-eyebrow">Reportes semanales</div>
+        <div class="brecha-sub metas-pilar">Por WhatsApp.</div>
         <div class="metas-item">
           <div class="brecha-main">RPG</div>
-          <div class="brecha-sub">Presupuesto, avance y margen bruto proyectado de cada proyecto.</div>
         </div>
         <div class="metas-item">
           <div class="brecha-main">CRS</div>
-          <div class="brecha-sub">Neto de los activos y pasivos de la empresa.</div>
         </div>
         <div class="metas-item">
           <div class="brecha-main">CxC</div>
-          <div class="brecha-sub">Cuentas por cobrar.</div>
         </div>
       </div>
       <div class="brecha-quad">
-        <div class="brecha-quad-eyebrow">Mensuales</div>
+        <div class="brecha-quad-eyebrow">Reportes mensuales</div>
+        <div class="brecha-sub metas-pilar">Reunión con JRG.</div>
+        <div class="metas-item">
+          <div class="brecha-main">Ganancias de proyectos</div>
+        </div>
         <div class="metas-item">
           <div class="brecha-main">ER</div>
-          <div class="brecha-sub">Estado de Resultados.</div>
         </div>
         <div class="metas-item">
-          <div class="brecha-main">FC</div>
-          <div class="brecha-sub">Flujo de Caja.</div>
+          <div class="brecha-main">Flujo de Caja</div>
+        </div>
+      </div>
+      <div class="brecha-quad">
+        <div class="brecha-quad-eyebrow">Reportes trimestrales</div>
+        <div class="brecha-sub metas-pilar">Reunión de socios.</div>
+        <div class="metas-item">
+          <div class="brecha-main">Situación de cash</div>
         </div>
         <div class="metas-item">
-          <div class="brecha-main">Dash Proyectos</div>
-          <div class="brecha-sub">Estatus de ganancias y cash de cada línea de negocio.</div>
+          <div class="brecha-main">Situación de deuda</div>
+        </div>
+        <div class="metas-item">
+          <div class="brecha-main">Ganancias realizadas</div>
+        </div>
+        <div class="metas-item">
+          <div class="brecha-main">Dividendos</div>
+        </div>
+        <div class="metas-item">
+          <div class="brecha-main">Inversiones</div>
         </div>
       </div>
     </div>
