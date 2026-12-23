@@ -700,6 +700,8 @@
   .frente-list { list-style: none; margin: 0; padding: 0; }
   .frente-list li { position: relative; padding-left: 18px; color: var(--text); margin-top: 3px; }
   .frente-list li::before { content: "•"; position: absolute; left: 2px; color: var(--accent); }
+  .ruta-list li { color: inherit; margin-top: 10px; }
+  .ruta-list li:first-child { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -871,19 +873,31 @@
         <div class="brecha-quad-num">1</div>
         <div class="brecha-quad-eyebrow">Estabilizar · Q3 2026</div>
         <div class="brecha-main">Transferencia real de responsabilidad.</div>
-        <div class="brecha-sub">La responsabilidad del equipo no puede limitarse al cumplimiento de tareas asignadas. Se requiere una reorganización del personal por áreas clave y una verdadera transferencia de responsabilidades, donde cada colaborador asuma la propiedad de sus procesos y resultados.</div>
+        <div class="brecha-sub"><ul class="frente-list ruta-list">
+          <li>Ir más allá de cumplir tareas asignadas.</li>
+          <li>Reorganizar al personal por áreas clave.</li>
+          <li>Cada colaborador es dueño de sus procesos y resultados.</li>
+        </ul></div>
       </div>
       <div class="brecha-quad">
         <div class="brecha-quad-num">2</div>
         <div class="brecha-quad-eyebrow">Formalizar · Q4 2026</div>
         <div class="brecha-main">Lograr la calidad de los entregables.</div>
-        <div class="brecha-sub">Estandarizar y formalizar entregables: cada área debe entregar su output con estándar de calidad — una única forma de emitirlo y de presentarlo, cumpliendo la fecha de entrega.</div>
+        <div class="brecha-sub"><ul class="frente-list ruta-list">
+          <li>Un estándar de calidad para el entregable de cada área.</li>
+          <li>Una única forma de emitirlo y presentarlo.</li>
+          <li>Cumplir la fecha de entrega.</li>
+        </ul></div>
       </div>
       <div class="brecha-quad">
         <div class="brecha-quad-num">3</div>
         <div class="brecha-quad-eyebrow">Automatizar · Proceso continuo</div>
         <div class="brecha-main">IA en cada flujo.</div>
-        <div class="brecha-sub">Sobre lo que ya funciona, usar los recursos de IA y los avances en tecnología que permitan hacer más y más rápido — agregar mayor valor. Y sobre lo que no funciona, usar la IA como herramienta de apoyo para analizar, evaluar y conseguir alternativas para que funcione mejor.</div>
+        <div class="brecha-sub"><ul class="frente-list ruta-list">
+          <li>En lo que ya funciona: hacer más y más rápido.</li>
+          <li>En lo que no funciona: analizar, evaluar y encontrar alternativas.</li>
+          <li>Agregar mayor valor.</li>
+        </ul></div>
       </div>
     </div>
   </section>
@@ -1482,6 +1496,11 @@
       if (m && m[1] in DESDE && +m[2] >= DESDE[m[1]]) localStorage.removeItem(k);
     });
     localStorage.setItem(STORE_KEY + '__metas2027', '1');
+  }
+  // La ruta: los párrafos pasaron a bullets; quita solo sus ediciones guardadas.
+  if (!localStorage.getItem(STORE_KEY + '__ruta1')) {
+    [0, 1, 2].forEach(n => localStorage.removeItem(STORE_KEY + 'brecha-sub-' + n));
+    localStorage.setItem(STORE_KEY + '__ruta1', '1');
   }
   const classCounts = {};
   editables.forEach((el) => {
