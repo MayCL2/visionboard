@@ -725,6 +725,15 @@
   .ent-slide .brecha-grid.cols-3 { flex: none; }
   .ent-slide .brecha-grid.cols-3 .brecha-quad { min-height: 0; padding: 3.2vh 2.4vw; }
   .ent-slide .metas-item + .metas-item { margin-top: 1.9vh; }
+  .nol-slide { padding-left: 8.4vw; padding-right: 8.4vw; }
+  .nol-cab { font-family: "JetBrains Mono", monospace; font-size: clamp(13px, 1.15vw, 16px); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .nol-titulo { font-family: "Instrument Serif", serif; font-size: clamp(34px, 3.2vw, 54px); line-height: 1.15; margin: 2.4vh 0 5vh; }
+  .nol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; }
+  .nol-caja { background: #1b1b1f; border-radius: 18px; padding: 5vh 2.4vw; min-height: 30vh; }
+  .nol-nombre { font-family: "Instrument Serif", serif; font-size: clamp(28px, 2.5vw, 42px); line-height: 1.1; margin-bottom: 2.2vh; }
+  .nol-det { font-size: clamp(16px, 1.32vw, 22px); line-height: 1.5; color: var(--text-mute); }
+  body:not(.edit-mode) .nol-caja:not(.paso-visto) { visibility: hidden; }
+  .nol-slide .paso-visto { animation: paso-entra 0.45s ease both; }
   .bono { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: center; margin-top: 22px; background: #1b1b1f; border-radius: 18px; padding: 2.4vh 0; }
   .ent-slide .bono .brecha-quad-eyebrow { margin: 0; padding-left: 2.4vw; }
   .bono-item { display: flex; align-items: center; gap: 1.3vw; padding-left: 2.4vw; }
@@ -980,6 +989,15 @@
     <div class="o27-hc org-hc">Headcount 2026: 8 personas + 2 externos</div>
   </section>
 
+  <!-- ============== SEPARADOR: LOGRADO 2026 ============== -->
+  <section class="slide">
+    <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
+    <div class="cover">
+      <div class="tagline-italic">Logrado 2026</div>
+      <div class="divider-accent"></div>
+    </div>
+  </section>
+
   <!-- ============== SLIDE: LA BRECHA — CUATRO FRENTES ============== -->
   <section class="slide bre-slide" data-steps="15">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
@@ -1052,6 +1070,23 @@
             <div class="bre-sub">Todo el equipo recibe actualización semanal de Ai y usa Bots.<br>Los senior usan Claude Code para co-desarrollo de Maya y/o co-training de expertos Ai.</div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SLIDE: NO LOGRADO 2026 ============== -->
+  <section class="slide nol-slide" data-steps="2">
+    <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
+    <div class="nol-cab">Gestión 2026</div>
+    <div class="nol-titulo">No logrado 2026</div>
+    <div class="nol-grid">
+      <div class="nol-caja">
+        <div class="nol-nombre">Calidad</div>
+        <div class="nol-det">Entregables semanales de forma consistente.</div>
+      </div>
+      <div class="nol-caja">
+        <div class="nol-nombre">Cierre de mes</div>
+        <div class="nol-det">Reuniones mensuales de revisión de forma consistente.</div>
       </div>
     </div>
   </section>
@@ -1301,6 +1336,9 @@
         resto -= logros.length + 1;
       });
     }
+    if (slide.classList.contains('nol-slide')){
+      slide.querySelectorAll('.nol-caja').forEach((el, n) => el.classList.toggle('paso-visto', n < step));
+    }
     // Metas 2027: cada clic saca un bloque y luego sus metas, una por una
     if (slide.classList.contains('metas-slide')){
       slide.querySelectorAll('.brecha-quad, .metas-item, .bono, .bono-item').forEach((el, n) => el.classList.toggle('paso-visto', n < step));
@@ -1441,7 +1479,7 @@
     '.mandatos-eyebrow', '.mandato-name', '.mandato-body',
     '.org-title', '.org-role', '.org-name', '.org-ext-role', '.org-ext-name', '.org-resp-role', '.org-resp-name', '.org-resp-li',
     '.bre-cab', '.bre-tit', '.bre-det', '.bre-log', '.bre-sub',
-    '.o27-cab', '.o27-exp', '.o27-nota', '.o27-total', '.o27-hc'
+    '.o27-cab', '.o27-exp', '.o27-nota', '.o27-total', '.o27-hc', '.nol-cab', '.nol-titulo', '.nol-nombre', '.nol-det'
   ].join(', ');
   const KEY_CLASSES = [
     'eyebrow-lg','tagline-italic','reveal-title','prop-label','prop-main','exp-body',
@@ -1452,7 +1490,7 @@
     'mandatos-eyebrow','mandato-name','mandato-body',
     'org-title','org-role','org-name','org-ext-role','org-ext-name','org-resp-role','org-resp-name','org-resp-li',
     'bre-cab','bre-tit','bre-det','bre-log','bre-sub',
-    'o27-cab','o27-exp','o27-nota','o27-total','o27-hc'
+    'o27-cab','o27-exp','o27-nota','o27-total','o27-hc','nol-cab','nol-titulo','nol-nombre','nol-det'
   ];
   function keyClassOf(el){
     for (const c of KEY_CLASSES){ if (el.classList.contains(c)) return c; }
