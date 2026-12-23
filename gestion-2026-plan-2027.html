@@ -725,6 +725,13 @@
   .ent-slide .brecha-grid.cols-3 { flex: none; }
   .ent-slide .brecha-grid.cols-3 .brecha-quad { min-height: 0; padding: 3.2vh 2.4vw; }
   .ent-slide .metas-item + .metas-item { margin-top: 1.9vh; }
+  .cont-slide { padding-left: 18vw; padding-right: 18vw; }
+  .cont-cab { font-family: "JetBrains Mono", monospace; font-size: clamp(13px, 1.25vw, 18px); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 4vh; }
+  .cont-lista { width: 100%; }
+  .cont-fila { display: grid; grid-template-columns: 6vw 1fr; align-items: baseline; padding: 3.2vh 0; border-top: 1px solid rgba(237,234,227,0.16); }
+  .cont-fila:last-child { border-bottom: 1px solid rgba(237,234,227,0.16); }
+  .cont-num, .cont-tit { font-family: "Instrument Serif", serif; font-size: clamp(32px, 3.2vw, 56px); line-height: 1.15; }
+  .cont-num { color: var(--accent); }
   .nol-slide { padding-left: 8.4vw; padding-right: 8.4vw; }
   .nol-cab { font-family: "JetBrains Mono", monospace; font-size: clamp(13px, 1.15vw, 16px); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
   .nol-titulo { font-family: "Instrument Serif", serif; font-size: clamp(34px, 3.2vw, 54px); line-height: 1.15; margin: 2.4vh 0 5vh; }
@@ -812,6 +819,17 @@
       <div class="eyebrow-lg">Equipo de Finanzas</div>
       <div class="tagline-italic">Gestión 2026 y Plan 2027</div>
       <div class="divider-accent"></div>
+    </div>
+  </section>
+
+  <!-- ============== SLIDE: CONTENIDO ============== -->
+  <section class="slide cont-slide">
+    <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
+    <div class="cont-cab">Contenido</div>
+    <div class="cont-lista">
+      <div class="cont-fila"><span class="cont-num">1</span><div class="cont-tit">Plan 2026</div></div>
+      <div class="cont-fila"><span class="cont-num">2</span><div class="cont-tit">Logrado 2026</div></div>
+      <div class="cont-fila"><span class="cont-num">3</span><div class="cont-tit">Plan 2027</div></div>
     </div>
   </section>
 
@@ -1488,7 +1506,7 @@
     '.mandatos-eyebrow', '.mandato-name', '.mandato-body',
     '.org-title', '.org-role', '.org-name', '.org-ext-role', '.org-ext-name', '.org-resp-role', '.org-resp-name', '.org-resp-li',
     '.bre-cab', '.bre-tit', '.bre-det', '.bre-log', '.bre-sub',
-    '.o27-cab', '.o27-exp', '.o27-nota', '.o27-total', '.o27-hc', '.nol-cab', '.nol-titulo', '.nol-nombre', '.nol-det'
+    '.o27-cab', '.o27-exp', '.o27-nota', '.o27-total', '.o27-hc', '.cont-cab', '.cont-tit', '.nol-cab', '.nol-titulo', '.nol-nombre', '.nol-det'
   ].join(', ');
   const KEY_CLASSES = [
     'eyebrow-lg','tagline-italic','reveal-title','prop-label','prop-main','exp-body',
@@ -1499,7 +1517,7 @@
     'mandatos-eyebrow','mandato-name','mandato-body',
     'org-title','org-role','org-name','org-ext-role','org-ext-name','org-resp-role','org-resp-name','org-resp-li',
     'bre-cab','bre-tit','bre-det','bre-log','bre-sub',
-    'o27-cab','o27-exp','o27-nota','o27-total','o27-hc','nol-cab','nol-titulo','nol-nombre','nol-det'
+    'o27-cab','o27-exp','o27-nota','o27-total','o27-hc','cont-cab','cont-tit','nol-cab','nol-titulo','nol-nombre','nol-det'
   ];
   function keyClassOf(el){
     for (const c of KEY_CLASSES){ if (el.classList.contains(c)) return c; }
