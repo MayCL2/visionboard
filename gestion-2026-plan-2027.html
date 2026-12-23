@@ -760,6 +760,7 @@
   .o27-linea { width: 0; height: 2.2vh; border-left: 1.5px dashed rgba(190,180,160,0.7); }
   .o27-pie { position: absolute; left: 8.4vw; right: 8.4vw; bottom: 9.5vh; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
   .o27-nota { font-size: clamp(11.5px, 0.94vw, 15px); line-height: 1.6; color: var(--text-mute); }
+  .o27-total { font-weight: 700; font-size: clamp(13.5px, 1.12vw, 18px); line-height: 1.4; color: #fff; margin-bottom: 0.7vh; }
   .o27-nota strong { color: var(--text); font-weight: 600; }
   .o27-ley { display: flex; gap: 24px; font-size: clamp(11.5px, 0.94vw, 15px); color: var(--text-mute); white-space: nowrap; }
   .o27-ley span { display: flex; align-items: center; gap: 9px; }
@@ -1108,6 +1109,7 @@
     </div>
     <div class="o27-pie">
       <div>
+        <div class="o27-total">Ahorro de $55,182 en estructura organizativa del team</div>
         <div class="o27-nota">Control Financiero: ahorro anual de <strong>$36,272</strong> por la construcción del módulo de Presupuesto y RPG en Maya.</div>
         <div class="o27-nota">Outsourcing de planilla: ahorro anual 2027 de <strong>$11,527</strong> al dejar el sistema y el servicio externo de planilla.</div>
         <div class="o27-nota">Outsourcing de impuestos: ahorro anual 2027 de <strong>$7,383</strong> al hacer internamente el cierre anual y la declaración de renta.</div>
@@ -1405,7 +1407,7 @@
     '.mandatos-eyebrow', '.mandato-name', '.mandato-body',
     '.org-title', '.org-role', '.org-name', '.org-ext-role', '.org-ext-name', '.org-resp-role', '.org-resp-name', '.org-resp-li',
     '.bre-cab', '.bre-tit', '.bre-det', '.bre-log', '.bre-sub',
-    '.o27-cab', '.o27-exp', '.o27-nota'
+    '.o27-cab', '.o27-exp', '.o27-nota', '.o27-total'
   ].join(', ');
   const KEY_CLASSES = [
     'eyebrow-lg','tagline-italic','reveal-title','prop-label','prop-main','exp-body',
@@ -1416,7 +1418,7 @@
     'mandatos-eyebrow','mandato-name','mandato-body',
     'org-title','org-role','org-name','org-ext-role','org-ext-name','org-resp-role','org-resp-name','org-resp-li',
     'bre-cab','bre-tit','bre-det','bre-log','bre-sub',
-    'o27-cab','o27-exp','o27-nota'
+    'o27-cab','o27-exp','o27-nota','o27-total'
   ];
   function keyClassOf(el){
     for (const c of KEY_CLASSES){ if (el.classList.contains(c)) return c; }
