@@ -746,9 +746,17 @@
   body:not(.edit-mode) .frentes-slide .frentes-nota:not(.paso-visto) { visibility: hidden; }
   .frentes-slide .paso-visto { animation: paso-entra 0.45s ease both; }
   @keyframes paso-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  .metas-slide { padding-left: 10vw; padding-right: 8vw; }
-  .metas-slide .brecha-head { margin-bottom: 5vh; }
-  .metas-slide .metas-item + .metas-item { margin-top: 3vh; }
+  /* Metas 2027: tres tarjetas, una por pilar */
+  .metas-slide { padding-left: 8.4vw; padding-right: 8.4vw; }
+  .metas-slide .brecha-head { margin-bottom: 8vh; }
+  .metas-slide .brecha-grid.cols-3 { gap: 22px; align-items: stretch; }
+  .metas-slide .brecha-grid.cols-3 .brecha-quad { background: #1b1b1f; border: 0; border-radius: 18px; padding: 4.4vh 2.4vw; min-height: 57vh; }
+  .metas-slide .brecha-quad::before, .metas-slide .brecha-quad::after { display: none; }
+  .metas-slide .brecha-quad-eyebrow { font-family: "Instrument Serif", serif; font-size: clamp(28px, 2.5vw, 42px); line-height: 1.1; letter-spacing: 0; text-transform: none; color: var(--text); margin: 0 0 12px; }
+  .metas-slide .metas-pilar { font-size: clamp(13px, 1.05vw, 17px); line-height: 1.5; min-height: 3em; margin: 0 0 3.4vh; }
+  .metas-slide .brecha-main { font-family: "Manrope", sans-serif; font-weight: 400; font-size: clamp(16px, 1.32vw, 22px); line-height: 1.4; letter-spacing: 0; margin: 0; }
+  .metas-slide .metas-item .brecha-sub { font-size: clamp(13px, 1.05vw, 17px); line-height: 1.5; margin: 4px 0 0; }
+  .metas-slide .metas-item + .metas-item { margin-top: 3.2vh; }
 </style>
 </head>
 <body>
@@ -1077,13 +1085,11 @@
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
     <div class="brecha-head">
       <div class="brecha-title">Metas 2027</div>
-      <div class="brecha-intro">Nuestro aporte para alcanzar grado institucional.</div>
     </div>
     <div class="brecha-grid cols-3">
       <div class="brecha-quad">
-        <div class="brecha-quad-eyebrow">En Obligaciones</div>
+        <div class="brecha-quad-eyebrow">Obligaciones</div>
         <div class="brecha-sub metas-pilar">Actuar siguiendo nuestros valores y auto-regulación.</div>
-        <div class="brecha-divider"></div>
         <div class="metas-item">
           <div class="brecha-main">Depurar y limpiar la contabilidad</div>
         </div>
@@ -1095,9 +1101,8 @@
         </div>
       </div>
       <div class="brecha-quad">
-        <div class="brecha-quad-eyebrow">En Capacidades</div>
+        <div class="brecha-quad-eyebrow">Capacidades</div>
         <div class="brecha-sub metas-pilar">Formalizar, tecnificar y escalar.</div>
-        <div class="brecha-divider"></div>
         <div class="metas-item">
           <div class="brecha-main">Estabilizar el envío de los reportes con uso de IA</div>
           <div class="brecha-sub">Envíos semanales.</div>
@@ -1107,14 +1112,13 @@
           <div class="brecha-sub">Iterar arquitectura.</div>
         </div>
         <div class="metas-item">
-          <div class="brecha-main">Llevar IA en Tesorería</div>
+          <div class="brecha-main">Amplio uso de IA en Tesorería</div>
           <div class="brecha-sub">Hasta montar pagos en bancos y envío de comprobantes de pagos.</div>
         </div>
       </div>
       <div class="brecha-quad">
-        <div class="brecha-quad-eyebrow">En Acceso a Capital</div>
+        <div class="brecha-quad-eyebrow">Acceso a capital</div>
         <div class="brecha-sub metas-pilar">Reputación, solidez y regulación.</div>
-        <div class="brecha-divider"></div>
         <div class="metas-item">
           <div class="brecha-main">EEFF auditados</div>
         </div>
