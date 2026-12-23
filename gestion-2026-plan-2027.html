@@ -740,6 +740,7 @@
   .bre-log { font-weight: 500; font-size: clamp(17px, 1.4vw, 24px); line-height: 1.35; }
   .bre-sub { font-size: clamp(13px, 1.08vw, 18px); line-height: 1.5; color: var(--text-mute); margin-top: 2px; }
   body:not(.edit-mode) .bre-logro:not(.paso-visto), body:not(.edit-mode) .bre-rotulo:not(.paso-visto) { visibility: hidden; }
+  body:not(.edit-mode) .bre-panel.con-trabajo .bre-det { display: none; }
   .bre-slide .paso-visto { animation: paso-entra 0.45s ease both; }
   /* Dos externos en el organigrama inicial, uno al lado del otro */
   .org-top .org-ext.org-ext-2 { right: calc((100% - 96px) / 5 + 24px); }
@@ -1272,6 +1273,7 @@
         const logros = panel.querySelectorAll('.bre-logro');
         const actual = resto >= 0 && resto <= logros.length;
         panel.classList.toggle('sel', actual);
+        panel.classList.toggle('con-trabajo', actual && resto > 0); // el trabajo reemplaza a la explicación
         puntos[k].classList.toggle('sel', actual);
         logros.forEach((l, n) => l.classList.toggle('paso-visto', actual && n < resto));
         const rotulo = panel.querySelector('.bre-rotulo');
