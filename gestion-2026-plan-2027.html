@@ -717,6 +717,11 @@
   .metas-slide .metas-item + .metas-item { margin-top: 3.2vh; }
   .metas-slide:not(.ent-slide) .metas-item + .metas-item { margin-top: 2.8vh; }
   .metas-sub { display: block; }
+  .metas-4 .brecha-grid.cols-3 { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .metas-4 .brecha-grid.cols-3 .brecha-quad { padding: 3.6vh 1.5vw; }
+  .metas-4 .brecha-quad-eyebrow { font-size: clamp(21px, 1.8vw, 32px); white-space: nowrap; }
+  .metas-4 .brecha-main { font-size: clamp(14.5px, 1.16vw, 20px); }
+  .metas-4 .metas-pilar, .metas-4 .metas-item .brecha-sub { font-size: clamp(12px, 0.95vw, 16px); }
   .metas-sub + .metas-sub { margin-top: 0.9vh; }
   .metas-slide:not(.ent-slide) .metas-pilar { margin-bottom: 2.2vh; }
   .metas-slide:not(.ent-slide) .brecha-head { margin-bottom: 4vh; }
@@ -1119,7 +1124,7 @@
   </section>
 
   <!-- ============== SLIDE: METAS 2027 (por pilar de la Constitución) ============== -->
-  <section class="slide brecha-slide metas-slide" data-steps="11">
+  <section class="slide brecha-slide metas-slide metas-4" data-steps="15">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
     <div class="brecha-head">
       <div class="brecha-title">Metas 2027</div>
@@ -1164,6 +1169,21 @@
         <div class="metas-item">
           <div class="brecha-main">EEFF mensuales internos</div>
           <div class="brecha-sub">Emitidos por el equipo de Contabilidad.</div>
+        </div>
+      </div>
+      <div class="brecha-quad">
+        <div class="brecha-quad-eyebrow">Posicionamiento de mi rol</div>
+        <div class="brecha-sub metas-pilar"></div>
+        <div class="metas-item">
+          <div class="brecha-main">Participación en decisiones de negocio CL</div>
+          <div class="brecha-sub">Precios de servicios, contratos de servicios y % de ganancias OC.</div>
+        </div>
+        <div class="metas-item">
+          <div class="brecha-main">Enfoque en control de ganancias de los servicios</div>
+        </div>
+        <div class="metas-item">
+          <div class="brecha-main">Participación en seminarios, conferencias y networking</div>
+          <div class="brecha-sub">Fuera de ConstruLab. Definir presupuesto.</div>
         </div>
       </div>
     </div>
