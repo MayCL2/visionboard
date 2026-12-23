@@ -508,7 +508,9 @@
   }
   .org-head .gap-eyebrow { font-size: clamp(13px,1.15vw,16px); letter-spacing:0.18em; }
   .org-chart { display:flex; flex-direction:column; align-items:center; width:100%; }
-  .org-top { display:flex; justify-content:center; }
+  .org-top { display:flex; justify-content:center; position:relative; width:100%; }
+  .org-top .org-node { width:auto; }
+  .org-top .org-ext { position:absolute; top:0; right:0; width:calc((100% - 96px) / 5); }
   .org-trunk { width:1px; height:24px; background: rgba(237,234,227,0.34); }
   .org-mid {
     position:relative; display:flex; justify-content:center;
@@ -538,12 +540,12 @@
     transition: border-color 350ms, background 350ms, box-shadow 350ms, opacity 350ms, transform 350ms;
   }
   .org-node:hover { border-color: rgba(158,152,142,0.55); }
-  .org-role {
+  .org-role, .org-ext-role {
     font-family:"JetBrains Mono", monospace; font-weight:500;
     font-size:clamp(8px,0.72vw,10px); letter-spacing:0.12em; text-transform:uppercase;
     color:var(--text-mute); margin-bottom:6px;
   }
-  .org-name {
+  .org-name, .org-ext-name {
     font-family:"Instrument Serif", Georgia, serif; font-weight:400;
     font-size:clamp(14px,1.3vw,20px); line-height:1.15; color:var(--text);
   }
@@ -704,7 +706,6 @@
   .ruta-list li:first-child { margin-top: 0; }
   .org-ast { color: var(--accent); margin-left: 3px; }
   .org-ext { width:100%; max-width:230px; border:1px dashed rgba(237,234,227,0.34); border-radius:10px; padding:11px 14px; text-align:center; transition: opacity 350ms; }
-  .org-ext-line { background:none; border-left:1px dashed rgba(237,234,227,0.34); }
   .org-chart.has-sel .org-ext { opacity:0.42; }
   .org-nota { margin-top: 7vh; font-size: clamp(13px, 1.05vw, 16px); line-height:1.5; color: var(--text-dim, #a8a39a); }
   .org-nota div + div { margin-top: 8px; }
@@ -923,6 +924,10 @@
           <div class="org-role">CFO</div>
           <div class="org-name">Mayra Alejandra Ortiz</div>
         </div>
+        <div class="org-ext">
+            <div class="org-ext-role">Externo</div>
+            <div class="org-ext-name">Outsourcing de planilla<span class="org-ast">**</span></div>
+          </div>
       </div>
       <div class="org-trunk"></div>
       <div class="org-mid">
@@ -969,11 +974,6 @@
           <div class="org-node" data-step="7">
             <div class="org-role">Administrador</div>
             <div class="org-name">Liliana Castillo</div>
-          </div>
-          <div class="org-childline org-ext-line"></div>
-          <div class="org-ext">
-            <div class="org-role">Externo</div>
-            <div class="org-name">Outsourcing de planilla<span class="org-ast">**</span></div>
           </div>
         </div>
       </div>
@@ -1474,7 +1474,7 @@
     '.gap-eyebrow', '.gap-intro', '.gap-col-h', '.cap-name', '.cap-hoy', '.cap-meta',
     '.valores-title', '.valores-list-eyebrow', '.valor-name', '.valor-body',
     '.mandatos-eyebrow', '.mandato-name', '.mandato-body',
-    '.org-title', '.org-role', '.org-name', '.org-resp-role', '.org-resp-name', '.org-resp-li'
+    '.org-title', '.org-role', '.org-name', '.org-ext-role', '.org-ext-name', '.org-resp-role', '.org-resp-name', '.org-resp-li'
   ].join(', ');
   const KEY_CLASSES = [
     'eyebrow-lg','tagline-italic','reveal-title','prop-label','prop-main','exp-body',
@@ -1483,7 +1483,7 @@
     'gap-eyebrow','gap-intro','gap-col-h','cap-name','cap-hoy','cap-meta',
     'valores-title','valores-list-eyebrow','valor-name','valor-body',
     'mandatos-eyebrow','mandato-name','mandato-body',
-    'org-title','org-role','org-name','org-resp-role','org-resp-name','org-resp-li'
+    'org-title','org-role','org-name','org-ext-role','org-ext-name','org-resp-role','org-resp-name','org-resp-li'
   ];
   function keyClassOf(el){
     for (const c of KEY_CLASSES){ if (el.classList.contains(c)) return c; }
