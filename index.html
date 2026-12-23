@@ -682,6 +682,24 @@
   .metas-slide .metas-pilar { min-height: 3.1em; margin-bottom: 20px; }
   .metas-slide .brecha-divider { margin-bottom: 30px; }
   .metas-item + .metas-item { margin-top: 38px; }
+  /* Cuatro frentes: texto + lo que ya se hizo, en una sola pantalla */
+  .frentes-slide { padding: 7vh 9vw 6vh 10vw; }
+  .frentes-slide .brecha-head { margin-bottom: 4.5vh; }
+  .frentes-slide .brecha-intro { font-size: clamp(22px, 2.2vw, 34px); margin-top: 14px; max-width: 880px; }
+  .frentes-slide .brecha-grid { grid-template-rows: auto auto; gap: 5vh 72px; }
+  .frentes-slide .brecha-grid::before { display: none; }
+  .frentes-slide .brecha-quad:nth-child(n+3)::before {
+    content: ''; position: absolute; left: -8px; right: -8px; top: -2.5vh;
+    height: 1px; background: rgba(158,152,142,0.34);
+  }
+  .frente-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+  .frente-head .brecha-quad-num { margin: 0; font-size: clamp(26px, 2.6vw, 42px); }
+  .frente-head .brecha-main { margin: 0; font-size: clamp(19px, 1.75vw, 27px); }
+  .frentes-slide .brecha-sub { font-size: clamp(12px, 0.98vw, 15px); line-height: 1.5; max-width: 620px; }
+  .frente-hecho { margin: 14px 0 6px; font-size: clamp(10px, 0.8vw, 12px); }
+  .frente-list { list-style: none; margin: 0; padding: 0; }
+  .frente-list li { position: relative; padding-left: 18px; color: var(--text); margin-top: 3px; }
+  .frente-list li::before { content: "•"; position: absolute; left: 2px; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -1033,6 +1051,51 @@
 
     </div>
       <button class="org-skip" id="org-skip">Siguiente <span class="org-skip-sub">· saltar detalle de responsabilidades</span> →</button>
+  </section>
+
+  <!-- ============== SLIDE: LA BRECHA — CUATRO FRENTES ============== -->
+  <section class="slide brecha-slide frentes-slide">
+    <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
+    <div class="brecha-head">
+      <div class="brecha-title">La brecha que debemos cerrar.</div>
+      <div class="brecha-intro">Para pasar del ConstruLab de hoy a una empresa de grado institucional, debemos trabajar juntos en cuatro frentes:</div>
+    </div>
+    <div class="brecha-grid">
+      <div class="brecha-quad">
+        <div class="frente-head"><div class="brecha-quad-num">1</div><div class="brecha-main">Elevar la formalidad de nuestras capacidades.</div></div>
+        <div class="brecha-sub">El grado institucional requiere procesos, sistemas, controles y equipos entrenados que generen resultados predecibles.</div>
+        <div class="brecha-quad-eyebrow frente-hecho">Lo que ya hice</div>
+        <ul class="frente-list">
+          <li class="brecha-sub">Maya en producción: presupuesto, SAC, OC, costo y pago en una sola cadena.</li>
+          <li class="brecha-sub">Controles automáticos: una orden de compra no puede pasar de lo aprobado.</li>
+          <li class="brecha-sub">Ganancia de cada obra con corte semanal en el RPG.</li>
+        </ul>
+      </div>
+      <div class="brecha-quad">
+        <div class="frente-head"><div class="brecha-quad-num">2</div><div class="brecha-main">Elevar la independencia y el empoderamiento del equipo.</div></div>
+        <div class="brecha-sub">Para poder llevar la empresa a la escala necesaria, y luego lanzarla a los mercados de capitales, yo debo salir de los procesos operativos de la empresa.</div>
+        <div class="brecha-quad-eyebrow frente-hecho">Lo que ya hice</div>
+        <ul class="frente-list">
+          <li class="brecha-sub">Cada área de Finanzas con responsable y responsabilidades definidas.</li>
+          <li class="brecha-sub">Parte de las variaciones de presupuesto ya se aprueba sin pasar por mí.</li>
+          <li class="brecha-sub">KPIs mensuales para el equipo de Finanzas.</li>
+        </ul>
+      </div>
+      <div class="brecha-quad">
+        <div class="frente-head"><div class="brecha-quad-num">3</div><div class="brecha-main">Elevar nuestra reputación y track record.</div></div>
+        <div class="brecha-sub">Para contar con la reputación y “track record” necesario, debemos completar con éxito al menos los proyectos claves actuales: Cala, Lumina, Riviera Park, Villas del Bosque y Courtside.</div>
+      </div>
+      <div class="brecha-quad">
+        <div class="frente-head"><div class="brecha-quad-num">4</div><div class="brecha-main">Implementar I.A. en toda la empresa.</div></div>
+        <div class="brecha-sub">Un reto de esta magnitud requerirá un grado de eficiencia, apoyo en toma de decisiones y productividad que sólo lograremos en forma acelerada utilizando inteligencia artificial en cada área.</div>
+        <div class="brecha-quad-eyebrow frente-hecho">Lo que ya hice</div>
+        <ul class="frente-list">
+          <li class="brecha-sub">La IA lee cotizaciones, facturas y comprobantes en Maya.</li>
+          <li class="brecha-sub">La IA revisa las solicitudes de pago antes de que las apruebe una persona.</li>
+          <li class="brecha-sub">Expertos de IA en contabilidad: proponen y el equipo aprueba.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <!-- ============== SLIDE: METAS 2027 (por pilar de la Constitución) ============== -->
