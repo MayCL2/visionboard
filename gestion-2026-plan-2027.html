@@ -712,6 +712,13 @@
   .org-nota strong { color: var(--text); font-weight: 600; }
   /* cover-titulo-css */ .cover .tagline-italic { font-size: clamp(40px, 5vw, 76px); color: var(--text); margin-top: 0; }
   .cover-lema { margin-top: 36px; font-size: clamp(16px, 1.5vw, 22px); font-weight: 300; color: var(--text-mute); }
+  /* La brecha con nota final: ceñida para que todo quepa en una pantalla */
+  .frentes-slide { padding-top: 6vh; padding-bottom: 5vh; }
+  .frentes-slide .brecha-head { margin-bottom: 3.5vh; }
+  .frentes-slide .brecha-grid { gap: 5vh 96px; }
+  .frentes-slide .brecha-quad:nth-child(n+3)::before { top: -2.5vh; }
+  .frentes-nota { margin-top: 3.5vh; font-size: clamp(12px, 0.95vw, 15px); }
+  .frentes-nota div + div { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -986,10 +993,6 @@
 
     </div>
       <button class="org-skip" id="org-skip">Siguiente <span class="org-skip-sub">· saltar detalle de responsabilidades</span> →</button>
-    <div class="org-nota">
-      <div>* Control Financiero: ahorro anual de <strong>$36,272</strong> por la construcción del módulo de Presupuesto y RPG en Maya.</div>
-      <div>** Outsourcing de planilla: ahorro anual 2027 de <strong>$11,527</strong> al dejar el sistema y el servicio externo de planilla.</div>
-    </div>
   </section>
 
   <!-- ============== SLIDE: LA BRECHA — CUATRO FRENTES ============== -->
@@ -1031,6 +1034,10 @@
           <li class="brecha-sub">Todo el equipo usa Bots y Coding: mejora Maya y entrena expertos.</li>
         </ul>
       </div>
+    </div>
+    <div class="org-nota frentes-nota">
+      <div>* Control Financiero: ahorro anual de <strong>$36,272</strong> por la construcción del módulo de Presupuesto y RPG en Maya.</div>
+      <div>** Outsourcing de planilla: ahorro anual 2027 de <strong>$11,527</strong> al dejar el sistema y el servicio externo de planilla.</div>
     </div>
   </section>
 
