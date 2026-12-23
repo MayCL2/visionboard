@@ -726,6 +726,9 @@
   .bre-nav { display: flex; flex-direction: column; gap: 1.4vh; }
   .bre-punto { display: grid; grid-template-columns: 2.5vw 1fr; padding: 2.4vh 1.6vw; border-radius: 16px; opacity: 0.38; cursor: pointer; transition: opacity 350ms, background 350ms; }
   .bre-punto.sel { opacity: 1; background: #1b1b1f; }
+  .bre-slide.sin-abrir .bre-punto { opacity: 1; }
+  .bre-tarjeta { transition: opacity 350ms; }
+  .bre-slide.sin-abrir .bre-tarjeta { opacity: 0; }
   .bre-num, .bre-tit { font-family: "Instrument Serif", serif; font-size: clamp(22px, 1.9vw, 34px); line-height: 1.18; }
   .bre-num { color: var(--accent); }
   .bre-tarjeta { position: relative; background: #1b1b1f; border-radius: 18px; }
@@ -942,7 +945,7 @@
   </section>
 
   <!-- ============== SLIDE: LA BRECHA — CUATRO FRENTES ============== -->
-  <section class="slide bre-slide" data-steps="12">
+  <section class="slide bre-slide" data-steps="13">
     <img class="wordmark-sm-img" src="assets/construlab-logo.png" alt="ConstruLab">
     <div class="bre-cab">La brecha que debemos cerrar.</div>
     <div class="bre-cuerpo">
@@ -1244,7 +1247,8 @@
     // La brecha: cada punto abre con su explicación y cada clic saca un logro
     if (slide.classList.contains('bre-slide')){
       const puntos = slide.querySelectorAll('.bre-punto');
-      let resto = step;
+      let resto = step - 1; // paso 0: los cuatro puntos, ninguno abierto
+      slide.classList.toggle('sin-abrir', step === 0);
       slide.querySelectorAll('.bre-panel').forEach((panel, k) => {
         const logros = panel.querySelectorAll('.bre-logro');
         const actual = resto >= 0 && resto <= logros.length;
@@ -1360,7 +1364,7 @@
       e.stopPropagation();
       const slide = punto.closest('.slide');
       const paneles = Array.from(slide.querySelectorAll('.bre-panel'));
-      slide.dataset.curStep = String(paneles.slice(0, k).reduce((t, p) => t + p.querySelectorAll('.bre-logro').length + 1, 0));
+      slide.dataset.curStep = String(paneles.slice(0, k).reduce((t, p) => t + p.querySelectorAll('.bre-logro').length + 1, 1));
       applyConstStep(slide);
     });
   });
